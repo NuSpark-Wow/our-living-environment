@@ -199,6 +199,36 @@
   .scen{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--copper);border-radius:12px;padding:10px 12px;margin-bottom:10px}
   .scen h4{margin:0 0 4px;color:var(--copper);font-size:18px}
 
+  /* Key word pop-up */
+  .kwbtn{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}
+  .kwbtn:hover{border-color:var(--copper);background:#fdf6ee}
+  .kwbtn .op{display:block;font-size:12px;color:var(--copper);font-weight:700;margin-top:2px}
+  .popbg{position:fixed;inset:0;z-index:9500;background:rgba(10,25,16,.6);display:flex;align-items:center;justify-content:center;padding:14px}
+  .pop{background:var(--paper);width:min(620px,100%);max-height:88vh;overflow:auto;border:3px solid var(--leaf);border-radius:16px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .pop .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .pop h4{margin:0;color:var(--forest);font-size:24px}
+  .pop .px{flex:none;background:var(--forest);color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:18px}
+  .pop .tag{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--copper);text-transform:uppercase;margin:2px 0 8px}
+
+  /* Smartboard */
+  .board{background:radial-gradient(circle at 30% 20%,#2f5a3e 0,#1f3d2b 70%);border:12px solid #8a5a35;border-radius:14px;padding:14px 14px 18px;margin:10px 0 14px;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.15);color:#f4f1e8}
+  .board .bt{font-family:"Chalkboard SE","Segoe Print","Comic Sans MS",cursive;font-size:20px;margin:0 0 10px;color:#fff6c8;text-align:center}
+  .bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (max-width:640px){.bgrid{grid-template-columns:1fr}}
+  .btile{position:relative;text-align:left;background:rgba(255,255,255,.06);border:2px dashed rgba(244,241,232,.45);border-radius:12px;padding:12px 14px;color:#f4f1e8;font:inherit;cursor:pointer;transition:background .2s}
+  .btile:hover{background:rgba(255,255,255,.12)}
+  .btile .bi{font-size:30px;line-height:1;float:left;margin:2px 10px 4px 0}
+  .btile .bn{position:absolute;top:-11px;left:-9px;width:26px;height:26px;border-radius:50%;background:var(--copper);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .btile h5{margin:0 0 4px;font-family:"Chalkboard SE","Segoe Print","Comic Sans MS",cursive;font-size:18px;color:#fff6c8;line-height:1.3}
+  .btile p{margin:0;font-size:15px;line-height:1.5}
+  .btile b{color:#ffe08a}
+  .btile .more{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(244,241,232,.4)}
+  .btile.open .more{display:block}
+  .btile .tap{display:block;margin-top:6px;font-size:12.5px;color:#cfe3c9;clear:both}
+  .badge{display:inline-block;margin:6px 0 2px;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;clear:both}
+  .badge.down{background:#cfe9c4;color:#1f5132}.badge.up{background:#f8d9b0;color:#7a3d10}.badge.mixed,.badge.steady{background:#e6e3da;color:#3d4440}
+  .btile .hear{margin-top:8px;background:#fff6c8;color:#1f3d2b;border:0;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700}
+
   /* Chat */
   .chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
   .msg{padding:10px 14px;border-radius:12px;max-width:92%}
@@ -360,6 +390,7 @@
     </div>
     <p class="morephotos">Want more real photos? <button onclick="lwMorePhotos()">📷 Find More Photos below</button></p>
     <div class="tabrow"><p class="rl" id="waysLabel">Six Ways to Explore</p><div class="tabs" id="tabs1"></div></div>
+    <div class="tabrow"><p class="rl">Family Fun</p><div class="tabs" id="tabs3"></div></div>
     <div class="tabrow"><p class="rl">Your Turn</p><div class="tabs" id="tabs2"></div></div>
     <div class="panel" id="panel"></div>
   </section>
@@ -484,6 +515,10 @@
   ];
   const isPlanet = t => ['planet', 'living'].includes(t.z);
   const topicLenses = t => LENSES.filter(l => !l.planet || isPlanet(t));
+  const FUN = [
+    { id: 'quiz', icon: '🎯', label: 'Quick Quiz' },
+    { id: 'facts', icon: '🤩', label: 'Didja Know?' }
+  ];
   const TURN = [
     { id: 'terms', icon: '📖', label: 'Key Terms' },
     { id: 'ask', icon: '💬', label: 'Ask the Experts' },
@@ -518,8 +553,10 @@
   const state = { door: 'home', topic: null, tab: null, cache: {}, chat: [], qchat: [], pchat: [], place: null, lastText: '', lastVoice: 'bill', audio: { queue: [], el: null, paused: false, chunks: [], voice: 'bill' } };
 
   // ---------- helpers ----------
-  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const rich = s => esc(s).replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
+  const escRaw = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // Plain text spots (titles, terms, names) drop any stray bold tags the AI adds
+  const esc = s => escRaw(String(s == null ? '' : s).replace(/<\/?b>/gi, ''));
+  const rich = s => escRaw(s).replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
   const plain = s => String(s || '').replace(/<[^>]+>/g, '');
   const arr = a => Array.isArray(a) ? a : [];
   function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
@@ -855,7 +892,8 @@
     $('waysLabel').textContent = isPlanet(t) ? 'Eight Ways to Explore' : 'Six Ways to Explore';
     $('tabs1').innerHTML = topicLenses(t).map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
     $('tabs2').innerHTML = TURN.map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
-    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab').forEach(b => b.onclick = () => openTab(b.dataset.tab));
+    $('tabs3').innerHTML = FUN.map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
+    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab, #tabs3 .tab').forEach(b => b.onclick = () => openTab(b.dataset.tab));
     $('panel').innerHTML = `<p class="hook" style="margin:0">Pick one of the six ways to explore above, or jump to Your Turn.</p>`;
     drawMedia(t);
     show('topic');
@@ -910,10 +948,12 @@
   function openTab(id) {
     stopAudio(); stopMic();
     state.tab = id;
-    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab, #tabs3 .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
     if (id === 'ask') return renderAsk();
     if (id === 'report') return renderReportStart();
     if (id === 'terms') return loadTerms();
+    if (id === 'quiz') return loadQuiz();
+    if (id === 'facts') return loadFacts(false);
     loadLens(id);
   }
 
@@ -934,6 +974,7 @@
       state.lastText = out.speech;
       $('lListen').onclick = () => speak(out.speech, ex.voice);
       if (out.wire) out.wire();
+      wireTerms(p);
     } catch (e) {
       p.innerHTML = `<div class="err">${esc(e.message)}</div><div class="listen"><button class="cbtn" id="retry">Try Again</button></div>`;
       $('retry').onclick = () => loadLens(id);
@@ -941,7 +982,7 @@
   }
   function termsHTML(terms) {
     const ts = arr(terms); if (!ts.length) return '';
-    return `<div class="kw"><h4>📖 Key words in this section</h4><div class="kwgrid">${ts.map(k => `<div><strong>${esc(k.term)}</strong>: ${rich(k.meaning)}</div>`).join('')}</div></div>`;
+    return `<div class="kw"><h4>📖 Key words in this section</h4><p class="ex" style="margin:0 0 6px">Tap a word to learn more.</p><div class="kwgrid">${ts.map(k => `<button class="kwbtn" data-term="${esc(k.term)}" data-short="${esc(plain(k.meaning))}"><strong style="color:var(--forest)">${esc(k.term)}</strong>: ${rich(k.meaning)}<span class="op">Learn more ▸</span></button>`).join('')}</div></div>`;
   }
   const paras = a => arr(a).map(x => `<p>${rich(x)}</p>`).join('');
 
@@ -959,10 +1000,17 @@
     const ps = arr(d.puzzles);
     const ex = topicExperts(state.topic)[1];
     return {
-      html: ps.map((x, i) => `<div class="qa"><div class="q">${i + 1}. ${esc(x.q)}</div><p>${rich(x.a)}</p><div class="meta"><button class="sbtn" data-say="${i}">🔊 Hear This One</button></div></div>`).join(''),
-      speech: ps.map(x => plain(x.q) + ' ' + plain(x.a)).join(' '),
-      wire: () => document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const x = ps[+b.dataset.say]; speak(plain(x.q) + ' ' + plain(x.a), ex.voice); })
+      html: `<div class="board"><p class="bt">Why does that happen? Tap a question to learn more</p><div class="bgrid">${ps.map((x, i) => `<div class="btile" data-tile="${i}" role="button" tabindex="0"><span class="bn">${i + 1}</span><h5>${esc(x.q)}</h5><p>${rich(x.quick || x.a)}</p>${x.quick ? `<div class="more"><p>${rich(x.a)}</p><button class="hear" data-say="${i}">🔊 Hear This One</button></div><span class="tap">Tap for the full answer ▾</span>` : `<button class="hear" data-say="${i}">🔊 Hear This One</button>`}</div>`).join('')}</div></div>`,
+      speech: ps.map(x => plain(x.q) + ' ' + plain(x.quick || '') + ' ' + plain(x.a)).join(' '),
+      wire: () => { wireTiles(); document.querySelectorAll('[data-say]').forEach(b => b.onclick = e => { e.stopPropagation(); const x = ps[+b.dataset.say]; speak(plain(x.q) + ' ' + plain(x.quick || '') + ' ' + plain(x.a), ex.voice); }); }
     };
+  }
+  function wireTiles() {
+    document.querySelectorAll('.btile').forEach(t => {
+      const tog = () => { t.classList.toggle('open'); const tp = t.querySelector('.tap'); if (tp) tp.textContent = t.classList.contains('open') ? 'Tap to close ▴' : (tp.dataset.lbl || 'Tap for the full answer ▾'); };
+      const tp = t.querySelector('.tap'); if (tp) tp.dataset.lbl = tp.textContent;
+      t.onclick = tog; t.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } };
+    });
   }
   function rJourney(d) {
     const steps = arr(d.steps);
@@ -1020,10 +1068,13 @@
 
   function rConcern(d) {
     const ev = arr(d.evidence);
-    const dia = ev.length ? `<div class="diagram"><p class="dt">Diagram: what scientists measure</p><div class="flow">${ev.map((e, i) => `<div class="fstep" style="background:#fff"><span class="num">${i + 1}</span><strong>${esc(e.what)}</strong>${rich(e.how)}</div>`).join('')}</div></div>` : '';
+    const ex = topicExperts(state.topic)[0];
+    const arrow = { down: '⬇️', up: '⬆️', mixed: '↔️', steady: '➡️' };
+    const board = ev.length ? `<div class="board"><p class="bt">What scientists measure. Tap a card for the details</p><div class="bgrid">${ev.map((e, i) => { const tr = String(e.trend || '').toLowerCase(); return `<div class="btile" role="button" tabindex="0"><span class="bn">${i + 1}</span>${e.icon ? `<span class="bi">${esc(e.icon)}</span>` : ''}<h5>${esc(e.what)}</h5><p>${rich(e.summary || e.how)}</p>${e.trendLabel ? `<span class="badge ${esc(tr)}">${arrow[tr] || ''} ${esc(e.trendLabel)}</span>` : ''}${e.summary ? `<div class="more"><p>${rich(e.how)}</p></div><span class="tap">Tap for the details ▾</span>` : ''}</div>`; }).join('')}</div></div>` : '';
     return {
-      html: dia.replace(/class="fstep"/g, 'class="fstep noarrow"') + paras(d.paragraphs) + (d.studying ? `<div class="dyk"><b>Still being studied:</b> ${rich(d.studying)}</div>` : ''),
-      speech: plain(d.intro) + ' ' + ev.map(e => plain(e.what) + '. ' + plain(e.how)).join(' ') + ' ' + arr(d.paragraphs).map(plain).join(' ') + (d.studying ? ' Still being studied: ' + plain(d.studying) : '')
+      html: board + paras(d.paragraphs) + (d.studying ? `<div class="dyk"><b>Still being studied:</b> ${rich(d.studying)}</div>` : ''),
+      speech: plain(d.intro) + ' ' + ev.map(e => plain(e.what) + '. ' + plain(e.summary || e.how)).join(' ') + ' ' + arr(d.paragraphs).map(plain).join(' ') + (d.studying ? ' Still being studied: ' + plain(d.studying) : ''),
+      wire: wireTiles
     };
   }
   function rWorking(d) {
@@ -1032,6 +1083,52 @@
       html: so.map(x => `<div class="act"><h4>🌱 ${esc(x.name)}</h4><div class="ex"><b>Where:</b> ${esc(x.where)}</div><p style="margin:0">${rich(x.what)}</p></div>`).join('') + (home.length ? `<div class="dyk"><b>Things you can do at home:</b><ul style="margin:6px 0 0;padding-left:20px">${home.map(h => `<li>${rich(h)}</li>`).join('')}</ul></div>` : ''),
       speech: plain(d.intro) + ' ' + so.map(x => plain(x.name) + ', in ' + plain(x.where) + '. ' + plain(x.what)).join(' ') + (home.length ? ' Things you can do at home: ' + home.map(plain).join(' ') : '')
     };
+  }
+
+  // ---------- Family Fun: Quick Quiz ----------
+  async function loadQuiz() {
+    const t = state.topic, p = $('panel');
+    p.innerHTML = waiting('Mr. Paul is writing three questions...');
+    try {
+      const d = await api(topicBody({ mode: 'quiz' }));
+      if (state.topic !== t || state.tab !== 'quiz') return;
+      if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
+      const qs = arr(d.questions).slice(0, 3); let score = 0, done = 0;
+      p.innerHTML = `<h3>🎯 Quick Quiz</h3><p class="hook">Three questions about ${esc(t.name)}. Great for parents and kids reading together!</p>
+        ${qs.map((q, i) => `<div class="qa" id="qz${i}"><div class="q">${i + 1}. ${esc(q.q)}</div><div style="display:grid;gap:6px;margin-top:8px">${arr(q.options).map((o, j) => `<button class="sbtn qopt" style="text-align:left;font-size:16px;padding:8px 12px" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><div class="why hidden" style="margin-top:8px"></div><div class="listen" style="margin:6px 0 0"><button class="mini" data-read="${i}">🔊 Read it aloud</button></div></div>`).join('')}
+        <div class="dyk hidden" id="qzScore" style="text-align:center;font-size:20px;font-weight:800;color:var(--forest)"></div>
+        <div class="listen"><button class="cbtn" id="qzNew">🎯 New Quiz</button></div>`;
+      p.querySelectorAll('.qopt').forEach(b => b.onclick = () => {
+        const i = +b.dataset.q, j = +b.dataset.o, q = qs[i], box = $('qz' + i);
+        if (box.dataset.done) return; box.dataset.done = 1; done++;
+        box.querySelectorAll('.qopt').forEach(x => { const k = +x.dataset.o; if (k === q.answer) { x.style.background = '#e3f2e8'; x.style.borderColor = '#2f7a4f'; } else if (k === j) { x.style.background = '#f8e3e3'; x.style.borderColor = '#a33a3a'; } });
+        if (j === q.answer) score++;
+        const w = box.querySelector('.why'); w.classList.remove('hidden'); w.innerHTML = (j === q.answer ? '✅ <b>Yes!</b> ' : '❌ <b>Good try.</b> ') + rich(q.why);
+        if (done === qs.length) { const sc = $('qzScore'); sc.classList.remove('hidden'); sc.textContent = score === qs.length ? `🌟 ${score} out of ${qs.length}! Perfect score!` : `You got ${score} out of ${qs.length}. Nice work!`; }
+      });
+      p.querySelectorAll('[data-read]').forEach(b => b.onclick = () => { const q = qs[+b.dataset.read]; speak(plain(q.q) + ' ' + arr(q.options).map((o, k) => 'Choice ' + (k + 1) + ', ' + plain(o) + '.').join(' '), HOST.voice); });
+      $('qzNew').onclick = loadQuiz;
+    } catch (e) { p.innerHTML = `<div class="err">${esc(e.message)}</div><div class="listen"><button class="cbtn" id="retry">Try Again</button></div>`; $('retry').onclick = loadQuiz; }
+  }
+
+  // ---------- Family Fun: Didja Know? ----------
+  async function loadFacts(fresh) {
+    const t = state.topic, p = $('panel'), ck = t.id + ':facts';
+    p.innerHTML = waiting(fresh ? 'Digging up more amazing facts...' : 'Finding the most amazing facts...');
+    try {
+      const d = (!fresh && state.cache[ck]) || await api(topicBody({ mode: 'facts', fresh: !!fresh }));
+      if (state.topic !== t || state.tab !== 'facts') return;
+      if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
+      state.cache[ck] = d;
+      const fs = arr(d.facts);
+      p.innerHTML = `<h3>🤩 Didja Know?</h3><p class="hook">Amazing true facts about ${esc(t.name)}. Tap a card to find out how we know.</p>
+        <div class="listen"><button class="cbtn" id="fListen">🔊 Listen</button></div>
+        <div class="board"><p class="bt">Didja know...?</p><div class="bgrid">${fs.map((f, i) => `<div class="btile" role="button" tabindex="0"><span class="bn">${i + 1}</span>${f.icon ? `<span class="bi">${esc(f.icon)}</span>` : ''}<p>${rich(f.fact)}</p><div class="more"><p><b>How we know:</b> ${rich(f.why)}</p></div><span class="tap">Tap to find out how we know ▾</span></div>`).join('')}</div></div>
+        <div class="listen"><button class="cbtn cop" id="fMore">🤩 More Facts</button></div>`;
+      wireTiles();
+      $('fListen').onclick = () => speak('Did you know? ' + fs.map(f => plain(f.fact)).join(' '), HOST.voice);
+      $('fMore').onclick = () => loadFacts(true);
+    } catch (e) { p.innerHTML = `<div class="err">${esc(e.message)}</div><div class="listen"><button class="cbtn" id="retry">Try Again</button></div>`; $('retry').onclick = () => loadFacts(fresh); }
   }
 
   // ---------- Key Terms ----------
@@ -1045,10 +1142,42 @@
       state.cache[ck] = d;
       const ts = arr(d.terms);
       p.innerHTML = `<h3>📖 Key Terms</h3><p class="hook">The words to know for ${esc(t.name)}, in plain English.</p><div class="listen"><button class="cbtn" id="tListen">🔊 Listen</button></div>
-        <div class="gloss">${ts.map(k => `<div><strong style="color:var(--forest)">${esc(k.term)}</strong>: ${rich(k.meaning)}${k.example ? `<br><span class="ex">Example: ${esc(k.example)}</span>` : ''}</div>`).join('')}</div>`;
+        <p class="ex" style="margin:0 0 6px">Tap a word to learn more.</p><div class="gloss">${ts.map(k => `<button class="kwbtn" data-term="${esc(k.term)}" data-short="${esc(plain(k.meaning))}"><strong style="color:var(--forest)">${esc(k.term)}</strong>: ${rich(k.meaning)}${k.example ? `<br><span class="ex">Example: ${esc(k.example)}</span>` : ''}<span class="op">Learn more ▸</span></button>`).join('')}</div>`;
+      wireTerms(p);
       $('tListen').onclick = () => speak(ts.map(k => plain(k.term) + '. ' + plain(k.meaning)).join(' '), HOST.voice);
     } catch (e) { p.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
   }
+
+  // ---------- Key word pop-up (two paragraphs, then close) ----------
+  function wireTerms(root) {
+    root.querySelectorAll('.kwbtn').forEach(b => b.onclick = () => openTerm(b.dataset.term, b.dataset.short));
+  }
+  function closePop() { const bg = document.querySelector('.popbg'); if (bg) { bg.remove(); stopAudio(); } }
+  async function openTerm(term, short) {
+    closePop();
+    const t = state.topic;
+    const bg = document.createElement('div'); bg.className = 'popbg';
+    bg.innerHTML = `<div class="pop" role="dialog" aria-label="${esc(term)}"><div class="ph"><div><div class="tag">Key word</div><h4>${esc(term)}</h4></div><button class="px" aria-label="Close">✕</button></div>
+      <p class="hook" style="margin:6px 0 8px">${esc(short || '')}</p><div id="popBody"><div class="wait" style="padding:14px"><div class="hourglass" style="font-size:36px">⏳</div><p>Getting the full explanation...</p></div></div></div>`;
+    bg.onclick = e => { if (e.target === bg) closePop(); };
+    bg.querySelector('.px').onclick = closePop;
+    document.body.appendChild(bg);
+    try {
+      const ck = (t ? t.id : '') + ':term:' + term.toLowerCase();
+      const d = state.cache[ck] || await api(Object.assign(t ? topicBody({}) : {}, { mode: 'term', term }));
+      const box = document.getElementById('popBody'); if (!box) return;
+      if (d.unknown) { box.innerHTML = `<p>${esc(d.message)}</p>`; return; }
+      state.cache[ck] = d;
+      const ps = arr(d.paragraphs);
+      box.innerHTML = ps.map(x => `<p>${rich(x)}</p>`).join('') + (d.example ? `<div class="dyk"><b>Example:</b> ${rich(d.example)}</div>` : '') +
+        `<div class="listen"><button class="cbtn" id="popHear">🔊 Listen</button><button class="cbtn alt" id="popClose">Close</button></div>`;
+      document.getElementById('popHear').onclick = () => speak(term + '. ' + ps.map(plain).join(' '), HOST.voice);
+      document.getElementById('popClose').onclick = closePop;
+    } catch (e) {
+      const box = document.getElementById('popBody'); if (box) box.innerHTML = `<div class="err">${esc(e.message)}</div>`;
+    }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
   // ---------- text boxes + mic ----------
   function textBox(id, label, example) {
@@ -1250,7 +1379,7 @@
   $('bClose').onclick = () => {
     stopAudio(); stopMic();
     if (!state.topic) { goStart(); return; }
-    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab, #tabs3 .tab').forEach(b => b.classList.remove('on'));
     state.tab = null;
     $('panel').innerHTML = `<p class="hook" style="margin:0">Closed. Pick any tab above to keep exploring ${esc(state.topic.name)}.</p>`;
   };
