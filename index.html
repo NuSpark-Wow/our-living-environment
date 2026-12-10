@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Living Environment | Learn...Wow!</title>
+<style>
+  :root{
+    --forest:#1f5132; --forest2:#2c6b45; --leaf:#3f8f4f; --leaf2:#7fbf7a; --sage:#e4efe0; --sage2:#cfe3c9;
+    --cream:#fbf8ef; --paper:#fffef9; --ink:#1c2a21; --muted:#55645a; --copper:#b8692e; --copper2:#e3a46b;
+    --line:#d8e4d2; --sky:#dff0f7; --bad:#a33a3a; --fs:17px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background-color:var(--cream);background-image:radial-gradient(circle at 20% 30%,rgba(63,143,79,.09) 0 3px,transparent 4px),radial-gradient(circle at 70% 80%,rgba(184,105,46,.07) 0 2px,transparent 3px);background-size:42px 42px,42px 42px;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs);line-height:1.6}
+  h1,h2,h3,h4,.serif{font-family:Georgia,"Times New Roman",serif}
+  b{color:var(--forest)}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+  .hidden{display:none!important}
+
+  /* Header */
+  header{background:linear-gradient(135deg,#173f27 0%,#1f5132 55%,#2c6b45 100%);color:#fff;text-align:center;padding:22px 14px 18px;position:relative;overflow:hidden}
+  header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 46px,rgba(255,255,255,.04) 46px 50px)}
+  header *{position:relative}
+  .pill{display:inline-block;background:var(--copper);color:#fff;font-weight:800;letter-spacing:.12em;font-size:12px;border-radius:999px;padding:3px 12px}
+  header h1{margin:8px 0 2px;font-size:36px;line-height:1.15}
+  header p{margin:0;color:#d9ecd4;font-size:17px}
+  header .tag{margin-top:6px;font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--copper2)}
+  .stripe{height:8px;background:repeating-linear-gradient(90deg,#3f8f4f 0 50px,#b8692e 50px 100px,#7fbf7a 100px 150px,#1f5132 150px 200px)}
+
+  /* Banner */
+  .banner{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:14px auto 4px;max-width:1100px;padding:0 14px}
+  .banner .tile{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2c6b45,#1f5132);border:2px solid var(--leaf2);display:flex;align-items:center;justify-content:center;font-size:38px;padding:0;cursor:pointer}
+  .banner .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .banner .tile .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(23,63,39,.85);color:#fff;font-size:11.5px;padding:3px 5px;line-height:1.25;text-align:center}
+  .banner-credit{max-width:1100px;margin:0 auto;padding:0 14px;font-size:12px;color:var(--muted);text-align:center}
+  @media (max-width:760px){.banner{grid-template-columns:repeat(8,40%);overflow-x:auto;scroll-snap-type:x mandatory}.banner .tile{scroll-snap-align:start}}
+
+  /* Controls */
+  .controls{position:sticky;top:0;z-index:20;background:rgba(251,248,239,.96);border-bottom:2px solid var(--line);margin-top:10px}
+  .controls .inner{max-width:1100px;margin:0 auto;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .cbtn{background:var(--forest);color:#fff;border:2px solid var(--forest);border-radius:10px;padding:7px 14px;font-weight:700;font-size:15px}
+  .cbtn:hover{background:var(--forest2)}
+  .cbtn.alt{background:#fff;color:var(--forest)}
+  .cbtn.cop{background:var(--copper);border-color:var(--copper)}
+  .sbtn{background:#fff;color:var(--forest);border:1.5px solid var(--leaf);border-radius:8px;padding:5px 12px;font-size:14px;font-weight:600}
+  .sbtn:hover{background:var(--sage)}
+  .tools2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}
+  .tools2 .grp{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:2px 6px;font-size:13px;color:var(--muted)}
+  .tools2 .grp button{background:none;border:0;color:var(--forest);font-weight:800;padding:2px 6px;font-size:15px}
+  .tools2 input[type=range]{width:80px;accent-color:var(--forest)}
+  .tools2 .slow.on{background:var(--forest);color:#fff;border-radius:6px}
+
+  /* Start */
+  .intro{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;text-align:center}
+  .intro h2{margin:0 0 6px;color:var(--forest);font-size:26px}
+  .host{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#fffef9,#eef6ea);border:2px solid var(--leaf);border-radius:14px;padding:12px 14px;margin:12px 0;text-align:left}
+  .av{font-size:34px;line-height:1;background:var(--sage);border:2px solid var(--leaf);border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex:0 0 58px}
+  .host .who{font-size:13px;color:var(--muted)}
+  .host .who b{color:var(--copper)}
+  .host p{margin:2px 0 6px}
+  .modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+  .modes button{min-width:200px;font-size:17px;padding:10px 18px}
+  .modes button.on{background:var(--copper);border-color:var(--copper);color:#fff}
+
+  /* Invisible House */
+  .house{background:var(--paper);border:2px solid var(--leaf);border-radius:16px;padding:12px;margin:14px 0}
+  .house h2{margin:0;color:var(--forest);font-size:24px;text-align:center}
+  .house .sub{margin:0 0 8px;text-align:center;color:var(--muted);font-size:15px}
+  .house svg{width:100%;height:auto;display:block;border-radius:12px}
+  .hs{cursor:pointer}
+  .hs circle.dot{fill:var(--copper);stroke:#fff;stroke-width:3}
+  .hs circle.ring{fill:none;stroke:var(--copper);stroke-width:3;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+  .hs text{fill:#fff;font-weight:800;font-size:16px;font-family:Arial,sans-serif;pointer-events:none}
+  .hs:hover circle.dot,.hs.lit circle.dot{fill:var(--forest)}
+  .sys{transition:opacity .25s,filter .25s}
+  svg.dim .sys:not(.lit){opacity:.3}
+  .sys.lit{filter:drop-shadow(0 0 6px #b8692e)}
+  @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+  .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  @media (max-width:760px){.legend{grid-template-columns:repeat(2,1fr)}}
+  .legend button{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;color:var(--ink)}
+  .legend button:hover,.legend button.lit{border-color:var(--copper);background:#fdf3ea}
+  .legend .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--copper);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+  /* Zones and topic cards */
+  .zone{margin:18px 0}
+  .zone h3{margin:0 0 2px;color:var(--forest);font-size:22px;display:flex;align-items:center;gap:8px}
+  .zone .zp{margin:0 0 8px;color:var(--muted);font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:.15s;color:var(--ink)}
+  .card:hover{border-color:var(--leaf);transform:translateY(-2px);box-shadow:0 6px 14px rgba(31,81,50,.12)}
+  .card .ic{font-size:30px;line-height:1}
+  .card strong{font-family:Georgia,serif;color:var(--forest);font-size:17px;line-height:1.25}
+  .card span{font-size:13.5px;color:var(--muted);line-height:1.4}
+  .own{background:var(--paper);border:2px dashed var(--leaf);border-radius:14px;padding:12px 14px;margin:16px 0}
+  .own strong{color:var(--forest);font-family:Georgia,serif;font-size:18px}
+  .ex{font-size:14px;color:var(--muted);margin:2px 0 6px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row input{flex:1;min-width:200px;font:inherit;padding:8px 12px;border:1.5px solid var(--forest);border-radius:10px;background:#fff}
+  .quick{background:linear-gradient(135deg,#fffef9,#fdf3ea);border:2px solid var(--copper);border-radius:16px;padding:14px;margin:18px 0}
+  .quick h3{margin:0 0 4px;color:var(--copper);font-size:22px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .chip{background:#fff;border:1.5px solid var(--leaf);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--forest);text-align:left}
+  .chip:hover{background:var(--sage)}
+
+  /* Topic screen */
+  .thead{display:flex;gap:12px;align-items:center;margin:16px 0 6px}
+  .thead .ic{font-size:44px;background:var(--sage);border:2px solid var(--leaf);border-radius:16px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;flex:0 0 72px}
+  .thead h2{margin:0;color:var(--forest);font-size:28px;line-height:1.15}
+  .thead p{margin:2px 0 0;color:var(--muted)}
+  .thead .zn{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--copper);text-transform:uppercase}
+  .panelists{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+  @media (max-width:560px){.panelists{grid-template-columns:1fr}}
+  .pcard{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+  .pcard .av{width:48px;height:48px;flex-basis:48px;font-size:28px}
+  .pcard b{display:block;color:var(--forest)}
+  .pcard span{font-size:13px;color:var(--muted)}
+  .media{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  @media (max-width:640px){.media{grid-template-columns:1fr}}
+  .frame{position:relative;background:linear-gradient(135deg,#2c6b45,#1f5132);border:2px solid var(--leaf2);border-radius:14px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#e7f3e3;text-align:center;font-size:15px;padding:0}
+  .frame img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+  .frame .lbl{position:absolute;top:8px;left:8px;background:rgba(23,63,39,.85);color:#fff;font-size:11.5px;border-radius:6px;padding:2px 8px}
+  .frame .credit{position:absolute;left:0;right:0;bottom:0;background:rgba(23,63,39,.8);color:#fff;font-size:11px;padding:3px 8px;text-align:left}
+  .frame .credit a{color:#fff}
+  .frame .big{font-size:64px}
+  .frame .newimg{position:absolute;bottom:8px;right:8px}
+  .morephotos{font-size:14px;color:var(--muted);text-align:center;margin:2px 0 8px}
+  .morephotos button{background:none;border:0;color:var(--copper);font-weight:700;text-decoration:underline;padding:0}
+  .tabrow{margin:10px 0}
+  .tabrow .rl{font-family:Georgia,serif;color:var(--copper);font-weight:700;font-size:15px;margin:0 0 5px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tab{background:#fff;border:2px solid var(--leaf);color:var(--forest);border-radius:10px;padding:7px 12px;font-weight:700;font-size:15px}
+  .tab.on{background:var(--forest);border-color:var(--forest);color:#fff}
+  .panel{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 18px;min-height:120px}
+  .panel h3{margin:0 0 4px;color:var(--forest);font-size:24px}
+  .hook{color:var(--muted);margin:0 0 10px}
+  .speaker{display:flex;gap:10px;align-items:center;background:var(--sage);border-radius:12px;padding:8px 10px;margin:0 0 12px;flex-wrap:wrap}
+  .speaker .av{width:46px;height:46px;flex-basis:46px;font-size:26px;background:#fff}
+  .speaker .t{flex:1;min-width:160px;font-size:14px;color:var(--muted)}
+  .speaker .t b{color:var(--forest);font-size:15px}
+  .listen{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .dyk{background:#fdf3ea;border:1.5px solid var(--copper2);border-radius:12px;padding:8px 12px;margin:12px 0}
+  .kw{margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+  .kw h4{margin:0 0 6px;color:var(--copper);font-size:16px}
+  .kwgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  @media (max-width:640px){.kwgrid{grid-template-columns:1fr}}
+  .kwgrid div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14.5px}
+  .kwgrid div strong{color:var(--forest)}
+
+  /* Diagrams */
+  .diagram{background:#fff;border:2px solid var(--leaf);border-radius:14px;padding:10px;margin:10px 0 14px}
+  .diagram .dt{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--copper);text-transform:uppercase;margin:0 0 6px}
+  .layers{display:flex;flex-direction:column;gap:3px}
+  .layer{display:flex;gap:10px;align-items:center;border-radius:8px;padding:8px 12px;color:#fff}
+  .layer .ln{flex:0 0 28px;height:28px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .layer strong{display:block;font-size:15.5px}
+  .layer span{font-size:13.5px;opacity:.95}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 26px;counter-reset:st}
+  @media (max-width:760px){.flow{grid-template-columns:repeat(2,1fr)}}
+  .fstep{position:relative;background:var(--sage);border:2px solid var(--leaf);border-radius:12px;padding:8px 10px;font-size:13.5px}
+  .fstep strong{display:block;color:var(--forest);font-size:15px;line-height:1.25}
+  .fstep .num{position:absolute;top:-11px;left:-9px;width:24px;height:24px;border-radius:50%;background:var(--copper);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  .fstep:after{content:"➜";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--copper);font-size:18px}
+  .fstep:last-child:after{display:none}
+  @media (min-width:761px){.fstep:nth-child(4n):after{content:"⤵";right:auto;left:50%;top:auto;bottom:-24px;transform:none}}
+  @media (max-width:760px){.fstep:nth-child(2n):after{content:"⤵";right:auto;left:50%;top:auto;bottom:-24px;transform:none}}
+  .cycle svg{width:100%;max-width:560px;display:block;margin:0 auto}
+  .tnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:760px){.tnt{grid-template-columns:1fr}}
+  .tnt .col{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+  .tnt .col h4{margin:0;color:var(--forest);font-size:18px}
+  .tnt .col .era{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--copper);text-transform:uppercase;margin-bottom:4px}
+  .tnt .col p{font-size:15px;margin:0 0 8px}
+  table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.cmp th{background:var(--forest);color:#fff;padding:6px 8px;text-align:left}
+  table.cmp td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+  table.cmp td:first-child{font-weight:700;color:var(--forest)}
+  .qa{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .qa .q{font-weight:700;color:var(--forest);font-family:Georgia,serif;font-size:17px}
+  .qa p{margin:4px 0 0}
+  .qa .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--muted)}
+  .act{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--leaf);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .act h4{margin:0;color:var(--forest);font-size:18px}
+  .act ol{margin:6px 0;padding-left:22px}
+  .scen{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--copper);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .scen h4{margin:0 0 4px;color:var(--copper);font-size:18px}
+
+  /* Chat */
+  .chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  .msg{padding:10px 14px;border-radius:12px;max-width:92%}
+  .msg.you{align-self:flex-end;background:var(--forest);color:#fff}
+  .msg.pan{align-self:flex-start;background:#fff;border:1.5px solid var(--line)}
+  .msg.pan p{margin:0 0 8px}
+  .msg .by{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .msg .by b{color:var(--forest)}
+  textarea{width:100%;min-height:90px;font:inherit;padding:10px 12px;border:1.5px solid var(--forest);border-radius:10px;resize:vertical;background:#fff}
+  .tbtns{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+  .mini{background:#fff;border:1px solid var(--muted);color:var(--muted);border-radius:6px;padding:2px 10px;font-size:13px}
+  .mini.on{background:var(--copper);color:#fff;border-color:var(--copper)}
+  .erasebox{display:none;flex-wrap:wrap;gap:4px;padding:8px;border:1px dashed var(--copper);border-radius:8px;margin-bottom:8px;background:#fff}
+  .erasebox span{background:#fdf0e4;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:15px}
+  .erasebox span:hover{background:var(--copper);color:#fff}
+  .mic.on{background:var(--copper);border-color:var(--copper);color:#fff}
+
+  /* Places */
+  .places{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:760px){.places{grid-template-columns:repeat(2,1fr)}}
+  .place{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;color:var(--ink)}
+  .place:hover{border-color:var(--copper);background:#fdf6ee}
+  .place .ic{font-size:36px;display:block}
+  .place strong{font-family:Georgia,serif;color:var(--forest);font-size:16.5px}
+
+  /* Report */
+  .report h4{color:var(--copper);font-size:20px;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+  .gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  @media (max-width:640px){.gloss{grid-template-columns:1fr}}
+  .gloss div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
+
+  /* Waiting */
+  .wait{text-align:center;padding:26px 10px}
+  .hourglass{display:inline-block;font-size:48px;animation:flip 2.4s ease-in-out infinite}
+  @keyframes flip{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+  .wait p{color:var(--muted);margin:8px 0 0}
+  .wait .fact{max-width:560px;margin:12px auto 0;background:var(--sage);border:1px solid var(--leaf);border-radius:10px;padding:8px 12px;font-size:15px}
+  .err{background:#f8e3e3;border:1.5px solid var(--bad);border-radius:10px;padding:10px 14px}
+
+  .note{font-size:13px;color:var(--muted);text-align:center;margin:22px auto 0;max-width:780px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--forest);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
+  .zoombg{position:fixed;inset:0;z-index:9000;background:rgba(10,25,16,.85);display:flex;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
+  .zoombg img{max-width:100%;max-height:92vh;border-radius:12px;border:3px solid var(--leaf2)}
+  @media print{header,.banner,.banner-credit,.controls,.tabrow,.thead,.panelists,.media,.morephotos,.listen,.host,.note{display:none!important}.panel{border:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="pill">LEARN...WOW!</span>
+  <h1>Our Living Environment</h1>
+  <p>The fascinating world inside, outside, above and beneath your home</p>
+  <div class="tag">LET'S EXPLORE WHERE YOU LIVE</div>
+</header>
+<div class="stripe"></div>
+
+<div class="banner" id="banner"></div>
+<div class="banner-credit">Tap any picture to explore it. Photos: Wikimedia Commons, freely licensed.</div>
+
+<div class="controls">
+  <div class="inner">
+    <button class="cbtn" id="bStart">⟲ Back to Start</button>
+    <button class="cbtn alt" id="bClose">✕ Close</button>
+    <button class="cbtn alt" id="bRestart">↺ Restart</button>
+    <button class="cbtn alt" id="bPause">❚❚ Pause</button>
+    <button class="cbtn alt" id="bStop">■ Stop</button>
+    <div class="tools2">
+      <span class="grp" title="Text size">Text <button id="szDown" aria-label="Smaller text">A−</button><button id="szUp" aria-label="Bigger text">A+</button></span>
+      <span class="grp" title="Sound">🔊 <input type="range" id="vol" min="0" max="1" step="0.1" value="1" aria-label="Volume"><button class="slow" id="slow">Slower</button></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- START SCREEN -->
+  <section id="start">
+    <div class="host">
+      <div class="av">🧑‍🏫</div>
+      <div style="flex:1">
+        <div class="who"><b>Mr. Paul</b>, your host</div>
+        <p id="welcomeText">Everyone lives somewhere, and every home is full of hidden science. Tap a spot on the Invisible House, explore by subject, or pick a room. Six experts are standing by to show you what's behind the walls, under your feet, and all around you. You'll never look at your everyday surroundings the same way again.</p>
+        <button class="sbtn" id="hearWelcome">🔊 Hear Mr. Paul</button>
+      </div>
+    </div>
+
+    <div class="house">
+      <h2>🏠 The Invisible House</h2>
+      <p class="sub">Tap a numbered spot to see what's hidden and open that topic</p>
+      <div id="houseSvg"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="modes">
+      <button class="cbtn on" id="mSubject">🔎 Explore by Subject</button>
+      <button class="cbtn alt" id="mPlace">🚪 Explore by Place</button>
+    </div>
+
+    <div id="subjectView">
+      <div id="zones"></div>
+      <div class="own">
+        <strong>✏️ Other: explore anything around you</strong>
+        <p class="ex">Examples: smoke detectors, septic tanks, ceiling fans, snow on the roof, earthworms after rain</p>
+        <div class="row">
+          <input id="ownTopic" type="text" aria-label="Your own topic" maxlength="60">
+          <button class="cbtn" id="ownTopicGo">Explore It</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="placeView" class="hidden">
+      <div class="intro" style="margin-top:8px"><h2>Pick a place</h2><div>Every room has its own hidden science. Pick one and the panel will reveal ten things you've probably wondered about.</div></div>
+      <div class="places" id="places"></div>
+      <div class="own">
+        <strong>✏️ Other: type any place</strong>
+        <p class="ex">Examples: laundry room, home office, school classroom, campsite, front yard</p>
+        <div class="row">
+          <input id="ownPlace" type="text" aria-label="Your own place" maxlength="50">
+          <button class="cbtn" id="ownPlaceGo">Explore This Place</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick">
+      <h3>❓ Why Does That Happen?</h3>
+      <p class="ex" style="margin-top:0">Tap a question, or ask your own. The right expert will answer.</p>
+      <div class="chips" id="starterChips"></div>
+      <div id="quickAsk"></div>
+    </div>
+  </section>
+
+  <!-- TOPIC SCREEN -->
+  <section id="topic" class="hidden">
+    <div class="thead">
+      <div class="ic" id="tIcon"></div>
+      <div><div class="zn" id="tZone"></div><h2 id="tName"></h2><p id="tBlurb"></p></div>
+    </div>
+    <div class="host">
+      <div class="av">🧑‍🏫</div>
+      <div style="flex:1"><div class="who"><b>Mr. Paul</b> says</div><p id="tWelcome"></p><button class="sbtn" id="tHear">🔊 Hear Mr. Paul</button></div>
+    </div>
+    <div class="panelists" id="tPanel"></div>
+    <div class="media">
+      <div class="frame" id="realPhoto"></div>
+      <div class="frame" id="aiImage"></div>
+    </div>
+    <p class="morephotos">Want more real photos? <button onclick="lwMorePhotos()">📷 Find More Photos below</button></p>
+    <div class="tabrow"><p class="rl">Six Ways to Explore</p><div class="tabs" id="tabs1"></div></div>
+    <div class="tabrow"><p class="rl">Your Turn</p><div class="tabs" id="tabs2"></div></div>
+    <div class="panel" id="panel"></div>
+  </section>
+
+  <!-- PLACE SCREEN -->
+  <section id="placeScreen" class="hidden">
+    <div class="thead"><div class="ic" id="pIcon"></div><div><div class="zn">Explore by Place</div><h2 id="pName"></h2><p id="pIntro"></p></div></div>
+    <div class="panel" id="placePanel"></div>
+  </section>
+
+  <!-- ASK SCREEN (from the start page) -->
+  <section id="askScreen" class="hidden">
+    <div class="thead"><div class="ic">❓</div><div><div class="zn">Ask the Experts</div><h2>Why Does That Happen?</h2><p>The right expert on the panel will answer.</p></div></div>
+    <div class="panel" id="askPanel"></div>
+  </section>
+
+  <p class="note">Our Living Environment explains how things work around us. It is not a repair guide: for anything electrical, gas, structural or mold related, call a licensed professional, and for health questions, ask your doctor. Facts come from well-established science; numbers are rounded and can change over time. Real photos are freely licensed from Wikimedia Commons. Pictures marked "Realistic AI Image" are made by AI and may not be exact. The experts are AI characters.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // ---------- the panel ----------
+  const HOST = { name: 'Mr. Paul', voice: 'bill', av: '🧑‍🏫' };
+  const EXPERTS = {
+    builder:    { id: 'builder',    name: 'Ray',    title: 'The Home Builder',            av: '👷🏽‍♂️', voice: 'roger' },
+    envsci:     { id: 'envsci',     name: 'Emily',  title: 'The Environmental Scientist', av: '👩🏻‍🔬', voice: 'emily' },
+    engineer:   { id: 'engineer',   name: 'Marcus', title: 'The Engineer',                av: '👨🏾‍🔧', voice: 'brian' },
+    naturalist: { id: 'naturalist', name: 'Amy',    title: 'The Naturalist',              av: '👩🏼‍🌾', voice: 'amy' },
+    planner:    { id: 'planner',    name: 'Dan',    title: 'The City Planner',            av: '👨🏻‍💼', voice: 'brady' },
+    climate:    { id: 'climate',    name: 'Grace',  title: 'The Climate Scientist',       av: '👩🏽‍🔬', voice: 'bella' }
+  };
+
+  const ZONES = [
+    { id: 'inside', icon: '🛋️', name: 'Inside Your Home', blurb: 'The air, temperature, light, sound and tiny life all around you indoors', experts: ['builder', 'envsci'] },
+    { id: 'hidden', icon: '🔧', name: 'Hidden Systems', blurb: 'The water, power, signals and structure working behind your walls', experts: ['engineer', 'builder'] },
+    { id: 'outside', icon: '🌳', name: 'Outside Your Door', blurb: 'The backyard, the ground beneath it, the weather and where your trash goes', experts: ['naturalist', 'envsci'] },
+    { id: 'community', icon: '🏘️', name: 'Your Community & Beyond', blurb: 'Neighborhoods, how places make us feel, homes around the world and what comes next', experts: ['planner', 'engineer'] },
+    { id: 'planet', icon: '🌎', name: "Our Planet's Health", blurb: 'Climate, ice, oceans and forests: the big systems every home depends on', experts: ['climate', 'naturalist'] },
+    { id: 'living', icon: '♻️', name: 'How We Live Affects It', blurb: 'The air, soil, food, water and things we use, and how everyday choices add up', experts: ['envsci', 'climate'] }
+  ];
+
+  const TOPICS = [
+    { z: 'inside', id: 'air', icon: '🌬️', name: 'The Air You Breathe', blurb: 'Humidity, dust, pollen and how air moves through your home', hint: 'indoor air quality, humidity, dust, pollen, ventilation, carbon dioxide indoors, air filters, air circulation, why air feels stuffy', photo: 'Dust particles in sunlight', scene: 'A sunlit living room with dust motes floating in a beam of light from a window, a ceiling air vent and a green houseplant' },
+    { z: 'inside', id: 'heat', icon: '🌡️', name: 'Heating & Cooling', blurb: 'Insulation, thermostats and why upstairs is always warmer', hint: 'heat transfer (conduction, convection, radiation), insulation, thermostats, furnaces, heat pumps, air conditioning, drafts, why warm air rises', photo: 'Fiberglass insulation attic', scene: 'A clean home attic with fluffy pink insulation between wooden rafters, soft warm light coming through a small vent' },
+    { z: 'inside', id: 'lightsound', icon: '💡', name: 'Light & Sound', blurb: 'Sunlight, light bulbs, echoes and why some rooms are noisy', hint: 'natural light, light bulbs and color temperature, LEDs, shadows and reflections, light pollution, acoustics, echoes, soundproofing, how sound travels through walls', photo: 'LED light bulb', scene: 'A cozy living room at dusk with warm lamps glowing, sunset light through the window and soft rugs and curtains' },
+    { z: 'inside', id: 'invisible', icon: '🦠', name: 'The Invisible World', blurb: 'Bacteria, mold, dust mites and the tiny life sharing your home', hint: 'household microbes (mostly harmless or helpful), bacteria, mold and moisture, dust mites, the kitchen sponge, why basements smell musty', photo: 'Dust mite', scene: 'A macro close-up photo of household dust, fibers and a single crumb on a wooden table, shallow depth of field' },
+
+    { z: 'hidden', id: 'water', icon: '🚰', name: 'The Water You Use', blurb: 'Where tap water comes from, and where it goes after the drain', hint: 'water sources, water treatment plants, water towers and pressure, pipes, hard water and mineral deposits, drain traps, wastewater treatment', photo: 'Water tower', scene: 'A kitchen faucet running clear water into a sink, with a water tower visible far away through the window' },
+    { z: 'hidden', id: 'power', icon: '⚡', name: 'The Electricity Around You', blurb: 'Power plants, the grid, your breaker box and power outages', hint: 'how electricity is made, the power grid, transformers, substations, the breaker panel, outlets and grounding, why birds can sit on power lines, power outages', photo: 'Electrical substation', scene: 'Power lines running along a suburban street at golden hour with a gray transformer on a wooden utility pole' },
+    { z: 'hidden', id: 'connected', icon: '📶', name: 'The Connected Home', blurb: 'Wi-Fi, cell signals, Bluetooth and the invisible waves around you', hint: 'radio waves, Wi-Fi routers, dead spots, cell towers, Bluetooth, GPS, smart home devices, why some rooms get weak signal', photo: 'Wireless router', scene: 'A modern living room with a small wireless router on a bookshelf, a laptop and a phone resting on the couch' },
+    { z: 'hidden', id: 'structure', icon: '🏠', name: "Your Home's Structure", blurb: 'Foundations, framing, roofs and why houses creak at night', hint: 'foundations, framing, studs and joists, roofs and trusses, windows, building materials, why houses settle, why houses creak and pop at night', photo: 'Wood frame house construction', scene: 'A wood-framed house under construction showing studs, floor joists and roof trusses against a blue sky' },
+
+    { z: 'outside', id: 'backyard', icon: '🐝', name: 'Your Backyard Ecosystem', blurb: 'Birds, bees, worms and plants all working together', hint: 'backyard food webs, pollination, bees and butterflies, birds, earthworms, native plants, decomposers, why grass is wet in the morning', photo: 'Honey bee on flower', scene: 'A lush backyard garden with colorful flowers, a bee on a blossom, a robin on the lawn and a shade tree' },
+    { z: 'outside', id: 'ground', icon: '🪱', name: 'The Ground Beneath You', blurb: 'Soil layers, rocks, groundwater and what lives underground', hint: 'soil layers (horizons), what soil is made of, sand silt and clay, soil life, groundwater and aquifers, erosion, sinkholes, buried pipes and utilities', photo: 'Soil profile', scene: 'A cutaway view of garden soil under green grass showing dark topsoil with roots and earthworms, lighter subsoil and rocks below' },
+    { z: 'outside', id: 'weather', icon: '🌦️', name: 'Weather & Your Home', blurb: 'Wind, rain, snow, lightning, frost and foggy windows', hint: 'how weather affects homes, wind, rain and gutters, snow load, lightning and thunder, condensation, frost, dew point, why windows fog up', photo: 'Lightning over houses', scene: 'A house during a summer thunderstorm with rain streaming down the windows and lightning far in the distance' },
+    { z: 'outside', id: 'waste', icon: '🗑️', name: 'Where Your Waste Goes', blurb: 'Trash, recycling, compost and the trip from your curb', hint: 'garbage collection, landfills, recycling and sorting, what can and cannot be recycled, composting, sewage treatment, why recycling rules differ by town', photo: 'Recycling bins', scene: 'Curbside trash, recycling and compost bins in front of a suburban house on an early morning collection day' },
+
+    { z: 'community', id: 'neighborhood', icon: '🏘️', name: 'Your Neighborhood', blurb: 'Streets, storm drains, streetlights, hydrants and apartment buildings', hint: 'sidewalks and roads, streetlights, storm drains and flooding, fire hydrants, manhole covers, utilities under the street, apartment buildings and elevators, parks', photo: 'Fire hydrant', scene: 'A tree-lined neighborhood street with sidewalks, streetlights, a red fire hydrant and a storm drain at the curb' },
+    { z: 'community', id: 'mind', icon: '🪴', name: 'Your Surroundings & Your Mind', blurb: 'How light, clutter, nature and room design affect mood and focus', hint: 'environmental psychology, natural light, clutter, plants and nature views, color, noise, room temperature and sleep environment, focus and calm (general, well-established information)', photo: 'Houseplants by window', scene: 'A calm, tidy reading nook with houseplants, a big window full of natural light and a comfortable chair' },
+    { z: 'community', id: 'world', icon: '🌍', name: 'Living Environments Around the World', blurb: 'How homes adapt to deserts, ice, jungles and mountains', hint: 'homes adapted to climate: adobe in deserts, igloos and arctic homes, stilt houses in the tropics, mountain homes, thick walls, steep roofs, courtyards, cultures of building', photo: 'Stilt houses', scene: 'Traditional wooden homes on stilts above calm water in a tropical village at sunrise' },
+    { z: 'community', id: 'future', icon: '🏙️', name: 'The Future of Where We Live', blurb: 'Smart cities, green buildings, solar power and water saving', hint: 'sustainable buildings, solar panels, heat pumps, green roofs, smart homes, smart cities, water conservation, 3D-printed houses, realistic near-future technology', photo: 'Green roof', scene: 'A modern neighborhood with solar panels on the roofs, green rooftop gardens, trees and bike lanes on a sunny day' },
+
+    { z: 'planet', id: 'climate', icon: '🌡️', name: 'Climate & Warming', blurb: 'Greenhouse gases, rising temperatures and weather versus climate', hint: 'the greenhouse effect, carbon dioxide, methane, fossil fuels, global temperature records, weather versus climate, heat waves and extreme weather, solutions like renewable energy (science, not politics)', photo: 'Earth from space', scene: 'The thin blue glow of Earth\'s atmosphere along the curved horizon, seen from very high altitude' },
+    { z: 'planet', id: 'ice', icon: '🧊', name: 'Melting Ice & Rising Seas', blurb: 'Glaciers, ice sheets and why sea levels are rising', hint: 'glaciers, the Greenland and Antarctic ice sheets, sea ice versus land ice, why melting land ice raises sea level, thermal expansion, coastal flooding, how scientists measure it', photo: 'Glacier', scene: 'A glacier meeting the sea with tall blue ice cliffs and floating chunks of ice under a pale sky' },
+    { z: 'planet', id: 'oceans', icon: '🐠', name: 'Oceans in Trouble', blurb: 'Coral reefs, ocean acidity, overfishing and plastic', hint: 'how oceans absorb carbon dioxide and heat, ocean acidification, coral bleaching, overfishing, plastic and microplastics, marine protected areas, what is working', photo: 'Coral reef', scene: 'A colorful coral reef with schools of tropical fish in clear blue water, a few pale coral branches to one side' },
+    { z: 'planet', id: 'forests', icon: '🌳', name: 'Forests & Wildlife', blurb: 'Rainforests, habitats and why biodiversity matters', hint: 'forests as carbon stores, deforestation and its causes, habitat loss, biodiversity, endangered species, protected areas and the 30 by 30 goal, reforestation', photo: 'Amazon rainforest', scene: 'An aerial view of a lush green rainforest canopy with a brown river winding through it and mist rising' },
+
+    { z: 'living', id: 'airpollution', icon: '🏭', name: 'Air Pollution', blurb: 'Smog, tiny particles, the Air Quality Index and cleaner air', hint: 'sources of outdoor air pollution, smog, fine particles (PM2.5), ozone, the Air Quality Index, wildfire smoke, how air has gotten cleaner in many places, what helps', photo: 'Smog over city', scene: 'A city skyline under a hazy, smoggy sky at sunset, with traffic on a highway below' },
+    { z: 'living', id: 'farming', icon: '🌾', name: 'Soil & Farming', blurb: 'Healthy soil, erosion, cover crops and how food is grown', hint: 'soil health and organic matter, topsoil erosion, the Dust Bowl, fertilizer and runoff, cover crops, no-till farming, contour farming and terraces, farm water use', photo: 'Contour farming', scene: 'Rolling farm fields with curving contour rows and green cover crops under a big blue sky' },
+    { z: 'living', id: 'foodwater', icon: '🥕', name: 'Food & Water', blurb: 'Food waste, fresh water and where both come from', hint: 'how much food is wasted and where, food waste and greenhouse gases, composting, fresh water on Earth (only about 3 percent), aquifers, water scarcity, saving water at home', photo: 'Reservoir dam', scene: 'A bright kitchen counter with fresh vegetables, a small compost bin and a glass of water by the window' },
+    { z: 'living', id: 'stuff', icon: '👕', name: 'What We Buy & Use', blurb: 'Fast fashion, battery minerals, electronics and data centers', hint: 'fast fashion and textile waste, microfibers, mining for battery minerals like cobalt and lithium, e-waste, the energy and water used by data centers and AI, repair and reuse', photo: 'Textile recycling', scene: 'Neatly sorted piles of used clothing in a bright textile recycling warehouse' }
+  ];
+  const T = id => TOPICS.find(t => t.id === id);
+  const Z = id => ZONES.find(z => z.id === id);
+
+  const PLACES = [
+    { id: 'living', icon: '🛋️', name: 'Living Room' }, { id: 'kitchen', icon: '🍳', name: 'Kitchen' },
+    { id: 'bathroom', icon: '🛁', name: 'Bathroom' }, { id: 'bedroom', icon: '🛏️', name: 'Bedroom' },
+    { id: 'basement', icon: '🧱', name: 'Basement' }, { id: 'attic', icon: '📦', name: 'Attic' },
+    { id: 'garage', icon: '🚗', name: 'Garage' }, { id: 'backyard', icon: '🌻', name: 'Backyard' },
+    { id: 'porch', icon: '🏡', name: 'Front Porch' }, { id: 'neighborhood', icon: '🏘️', name: 'Neighborhood' },
+    { id: 'apartment', icon: '🏢', name: 'Apartment Building' }, { id: 'office', icon: '💻', name: 'Home Office' }
+  ];
+
+  const LENSES = [
+    { id: 'hidden', icon: '🔍', label: "See What's Hidden" },
+    { id: 'why', icon: '❓', label: 'Why Does That Happen?' },
+    { id: 'journey', icon: '🧭', label: 'Follow the Journey' },
+    { id: 'whatif', icon: '💭', label: 'What If?' },
+    { id: 'then', icon: '⏳', label: 'Then, Now & Tomorrow' },
+    { id: 'try', icon: '🧪', label: 'Try It Where You Live' }
+  ];
+  const TURN = [
+    { id: 'terms', icon: '📖', label: 'Key Terms' },
+    { id: 'ask', icon: '💬', label: 'Ask the Experts' },
+    { id: 'report', icon: '📄', label: 'Full Report' }
+  ];
+
+  const BANNER = ['backyard', 'ground', 'weather', 'oceans', 'forests', 'ice', 'structure', 'power'];
+
+  const STARTERS = [
+    'Why do houses creak and pop at night?',
+    'Why is upstairs usually warmer than downstairs?',
+    'Why does grass get wet overnight when it hasn\'t rained?',
+    'How can birds sit on power lines without getting shocked?',
+    'Why does rain have a smell?',
+    'Why does Wi-Fi work better in some rooms?',
+    'Why are manhole covers round?',
+    'Why does the back of the refrigerator feel warm?'
+  ];
+
+  const WAIT_FACTS = [
+    'A drain trap, the U-shaped bend under a sink, holds a little water that keeps sewer gas out of your home.',
+    'Warm air rises, which is a big reason upstairs rooms often feel warmer.',
+    'Many streetlights that once glowed orange are being replaced by white LEDs.',
+    'The smell after rain has a name: petrichor.',
+    'Most of the microbes in a home are harmless, and many are helpful.',
+    'Dew forms when air cools to its dew point and water vapor turns back into liquid.',
+    'Water towers use gravity to keep water pressure steady in your pipes.',
+    'Only about 3 percent of Earth\'s water is fresh water, and most of that is frozen.'
+  ];
+
+  const $ = id => document.getElementById(id);
+  const state = { topic: null, tab: null, cache: {}, chat: [], qchat: [], pchat: [], place: null, lastText: '', lastVoice: 'bill', audio: { queue: [], el: null, paused: false, chunks: [], voice: 'bill' } };
+
+  // ---------- helpers ----------
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const rich = s => esc(s).replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
+  const plain = s => String(s || '').replace(/<[^>]+>/g, '');
+  const arr = a => Array.isArray(a) ? a : [];
+  function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    toast(msg || 'Copied');
+  }
+  function waiting(msg) {
+    const fact = WAIT_FACTS[Math.floor(Math.random() * WAIT_FACTS.length)];
+    return `<div class="wait"><div class="hourglass">⏳</div><p>${esc(msg || 'The panel is getting this ready...')}</p><div class="fact"><b>Did you know?</b> ${esc(fact)}</div><p style="font-size:13px">The first visit to a section can take up to a minute. After that it opens right away.</p></div>`;
+  }
+  async function api(body) {
+    const r = await fetch('/api/living', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    let d = {};
+    try { d = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+    return d;
+  }
+  function topicBody(extra) {
+    const t = state.topic;
+    return Object.assign({ topic: t.name, hint: t.hint || '', zone: (Z(t.z) || {}).name || '', custom: !!t.custom }, extra);
+  }
+  function show(id) { ['start', 'topic', 'placeScreen', 'askScreen'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function zoomImg(src) { const bg = document.createElement('div'); bg.className = 'zoombg'; bg.innerHTML = `<img src="${esc(src)}" alt="">`; bg.onclick = () => bg.remove(); document.body.appendChild(bg); }
+  function speakerHTML(ex, extra, id) {
+    return `<div class="speaker"><div class="av">${ex.av}</div><div class="t">Presented by<br><b>${esc(ex.name)}, ${esc(ex.title)}</b>${extra ? '<br>' + extra : ''}</div><button class="cbtn" id="${id || 'lListen'}">🔊 Listen</button></div>`;
+  }
+
+  // ---------- photos ----------
+  const photoCache = {};
+  function fetchPhoto(q, item, topic, trusted) {
+    const k = q + '|' + (trusted ? 't' : '');
+    if (!photoCache[k]) {
+      photoCache[k] = fetch('/api/photos?q=' + encodeURIComponent(q) + '&item=' + encodeURIComponent(item || q) + '&shelf=' + encodeURIComponent(topic || '') + (trusted ? '&trusted=1' : ''))
+        .then(r => r.json()).catch(() => ({ found: false }));
+    }
+    return photoCache[k];
+  }
+
+  // ---------- banner ----------
+  function buildBanner() {
+    const b = $('banner');
+    b.innerHTML = BANNER.map(id => { const t = T(id); return `<button class="tile" data-id="${id}" aria-label="${esc(t.name)}"><span>${t.icon}</span><span class="cap">${esc(t.name)}</span></button>`; }).join('');
+    b.querySelectorAll('.tile').forEach(tile => {
+      const t = T(tile.dataset.id);
+      tile.onclick = () => openTopic(t.id);
+      fetchPhoto(t.photo, t.photo, t.name, true).then(d => {
+        if (d && d.found) { tile.querySelector('span').outerHTML = `<img src="${esc(d.src)}" alt="${esc(t.name)}" loading="lazy">`; }
+      });
+    });
+  }
+
+  // ---------- Invisible House ----------
+  const HOTSPOTS = [
+    { n: 1, topic: 'heat', label: 'Attic insulation', x: 470, y: 178, sys: 'sysHeat' },
+    { n: 2, topic: 'power', label: 'Wiring in the walls', x: 372, y: 250, sys: 'sysPower' },
+    { n: 3, topic: 'water', label: 'Water pipes', x: 628, y: 300, sys: 'sysWater' },
+    { n: 4, topic: 'air', label: 'Air ducts and vents', x: 470, y: 318, sys: 'sysAir' },
+    { n: 5, topic: 'connected', label: 'Wi-Fi signal', x: 560, y: 228, sys: 'sysWifi' },
+    { n: 6, topic: 'structure', label: 'Foundation and framing', x: 352, y: 470, sys: 'sysFound' },
+    { n: 7, topic: 'invisible', label: 'Basement microbes', x: 610, y: 440, sys: 'sysMold' },
+    { n: 8, topic: 'ground', label: 'Soil and groundwater', x: 160, y: 470, sys: 'sysSoil' },
+    { n: 9, topic: 'backyard', label: 'Backyard life', x: 230, y: 330, sys: 'sysYard' },
+    { n: 10, topic: 'weather', label: 'Weather and rain', x: 160, y: 70, sys: 'sysRain' },
+    { n: 11, topic: 'waste', label: 'Trash and recycling', x: 728, y: 330, sys: 'sysTrash' },
+    { n: 12, topic: 'neighborhood', label: 'Storm drain and streetlight', x: 880, y: 360, sys: 'sysStreet' }
+  ];
+  function houseSVG() {
+    return `<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cutaway drawing of a house, yard and street">
+  <defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f5"/><stop offset="1" stop-color="#eef7ee"/></linearGradient>
+    <pattern id="pIns" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 8 Q3.5 0 7 8 T14 8" fill="none" stroke="#e48aa0" stroke-width="3"/></pattern>
+    <marker id="mArrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#2b7bb9"/></marker>
+  </defs>
+  <rect width="1000" height="380" fill="url(#gSky)"/>
+  <circle cx="900" cy="70" r="38" fill="#f6d36b"/>
+  <!-- rain cloud -->
+  <g id="sysRain" class="sys"><g fill="#fff" stroke="#b9cbd6" stroke-width="2"><ellipse cx="160" cy="62" rx="62" ry="28"/><ellipse cx="120" cy="72" rx="36" ry="22"/><ellipse cx="200" cy="74" rx="38" ry="22"/></g>
+    <g stroke="#2b7bb9" stroke-width="3" stroke-linecap="round"><line x1="120" y1="104" x2="112" y2="124"/><line x1="150" y1="108" x2="142" y2="128"/><line x1="180" y1="104" x2="172" y2="124"/><line x1="208" y1="108" x2="200" y2="128"/></g></g>
+  <!-- ground layers -->
+  <rect y="372" width="1000" height="14" fill="#5aa24f"/>
+  <g id="sysSoil" class="sys">
+    <rect y="386" width="1000" height="60" fill="#5b3a22"/>
+    <rect y="446" width="1000" height="74" fill="#9a6b43"/>
+    <rect y="520" width="1000" height="80" fill="#8a8f94"/>
+    <rect y="560" width="1000" height="40" fill="#5b88b5" opacity=".55"/>
+    <path d="M60 410 q10 -8 20 0 t20 0" fill="none" stroke="#d9927a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M250 425 q10 -8 20 0 t20 0" fill="none" stroke="#d9927a" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#6f757b"><circle cx="90" cy="540" r="10"/><circle cx="220" cy="552" r="14"/><circle cx="800" cy="545" r="12"/></g>
+  </g>
+  <!-- tree and yard -->
+  <g id="sysYard" class="sys">
+    <rect x="128" y="250" width="22" height="124" fill="#7a5233"/>
+    <g fill="#3f8f4f"><circle cx="139" cy="225" r="52"/><circle cx="100" cy="250" r="36"/><circle cx="178" cy="250" r="36"/></g>
+    <path d="M139 386 l-24 40 M139 386 l20 46 M139 386 l2 52" stroke="#c8a27a" stroke-width="3" fill="none"/>
+    <g><circle cx="215" cy="360" r="7" fill="#e85a7a"/><circle cx="240" cy="362" r="7" fill="#f2b23a"/><circle cx="265" cy="358" r="7" fill="#9b6ee0"/><line x1="215" y1="367" x2="215" y2="374" stroke="#3f8f4f" stroke-width="3"/><line x1="240" y1="369" x2="240" y2="374" stroke="#3f8f4f" stroke-width="3"/><line x1="265" y1="365" x2="265" y2="374" stroke="#3f8f4f" stroke-width="3"/></g>
+    <g transform="translate(252 330)"><ellipse rx="8" ry="5" fill="#f2b23a"/><line x1="-3" y1="-5" x2="-3" y2="5" stroke="#222" stroke-width="2"/><line x1="2" y1="-5" x2="2" y2="5" stroke="#222" stroke-width="2"/><ellipse cx="-2" cy="-7" rx="5" ry="3" fill="#fff" opacity=".8"/></g>
+  </g>
+  <!-- house -->
+  <polygon points="300,200 510,110 720,200" fill="#a8543a"/>
+  <polygon points="330,196 510,122 690,196" fill="#f4e6cf"/>
+  <g id="sysHeat" class="sys"><rect x="350" y="184" width="320" height="12" fill="url(#pIns)"/><path d="M410 170 q8 -12 0 -24 M440 168 q8 -12 0 -24" stroke="#e07a3a" stroke-width="3" fill="none"/></g>
+  <rect x="340" y="200" width="340" height="176" fill="#fffaf0" stroke="#7a6a55" stroke-width="3"/>
+  <line x1="340" y1="288" x2="680" y2="288" stroke="#7a6a55" stroke-width="5"/>
+  <rect x="395" y="215" width="50" height="45" fill="#cfe9f5" stroke="#7a6a55" stroke-width="2"/>
+    <rect x="590" y="300" width="40" height="76" fill="#b8692e" stroke="#7a6a55" stroke-width="2"/>
+  <!-- basement -->
+  <rect x="340" y="386" width="340" height="88" fill="#d9d4cc" stroke="#7a6a55" stroke-width="3"/>
+  <g id="sysFound" class="sys"><rect x="328" y="474" width="364" height="14" fill="#9c9690" stroke="#6f6a64" stroke-width="2"/><g stroke="#c49a6c" stroke-width="5"><line x1="380" y1="200" x2="380" y2="376"/><line x1="520" y1="200" x2="520" y2="288"/><line x1="660" y1="200" x2="660" y2="376"/></g></g>
+  <!-- furnace + ducts -->
+  <g id="sysAir" class="sys"><rect x="432" y="410" width="40" height="56" fill="#9aa3ab" stroke="#5f666d" stroke-width="2"/><path d="M452 410 V318 M452 330 H500" stroke="#9aa3ab" stroke-width="12" fill="none"/><rect x="496" y="322" width="22" height="16" fill="#fff" stroke="#5f666d" stroke-width="2"/><path d="M522 330 q10 -6 20 0 M522 338 q10 -6 20 0" stroke="#6fb3d9" stroke-width="2" fill="none"/></g>
+  <!-- wiring -->
+  <g id="sysPower" class="sys"><polyline points="748,150 690,205 360,205 360,350" fill="none" stroke="#e8b923" stroke-width="4" stroke-dasharray="8 5"/><rect x="352" y="350" width="16" height="20" fill="#fff" stroke="#5f666d" stroke-width="2"/><rect x="742" y="120" width="12" height="256" fill="#7a5233"/><line x1="720" y1="132" x2="776" y2="132" stroke="#7a5233" stroke-width="6"/></g>
+  <!-- water -->
+  <g id="sysWater" class="sys"><polyline points="1000,500 640,500 640,250 600,250" fill="none" stroke="#2b7bb9" stroke-width="7"/><polyline points="1000,500 640,500 640,250 600,250" fill="none" stroke="#7fc0ea" stroke-width="2" stroke-dasharray="6 8"/><rect x="560" y="240" width="40" height="28" fill="#fff" stroke="#5f666d" stroke-width="2"/></g>
+  <!-- wifi -->
+  <g id="sysWifi" class="sys"><rect x="540" y="268" width="40" height="14" rx="3" fill="#33424f"/><path d="M548 258 q12 -12 24 0 M542 250 q18 -18 36 0 M536 242 q24 -24 48 0" stroke="#2b7bb9" stroke-width="3" fill="none"/></g>
+  <!-- mold spots in basement corner -->
+  <g id="sysMold" class="sys" fill="#4f6b3a" opacity=".9"><circle cx="655" cy="400" r="5"/><circle cx="664" cy="410" r="3"/><circle cx="648" cy="414" r="4"/><circle cx="660" cy="424" r="2.5"/></g>
+  <!-- trash bins -->
+  <g id="sysTrash" class="sys"><rect x="702" y="340" width="22" height="34" rx="3" fill="#3d5a80"/><rect x="728" y="340" width="22" height="34" rx="3" fill="#3f8f4f"/><rect x="698" y="334" width="30" height="8" rx="2" fill="#2c4260"/><rect x="724" y="334" width="30" height="8" rx="2" fill="#2c6b45"/></g>
+  <!-- street -->
+  <rect x="780" y="372" width="220" height="12" fill="#c9c3b8"/>
+  <rect x="800" y="384" width="200" height="40" fill="#4a4f55"/>
+  <g stroke="#f6d36b" stroke-width="3" stroke-dasharray="18 14"><line x1="800" y1="404" x2="1000" y2="404"/></g>
+  <g id="sysStreet" class="sys"><rect x="826" y="210" width="8" height="164" fill="#5f666d"/><path d="M830 214 q30 -10 46 6" stroke="#5f666d" stroke-width="6" fill="none"/><ellipse cx="878" cy="226" rx="14" ry="6" fill="#fff3b0"/><path d="M870 232 L850 300 L906 300 Z" fill="#fff3b0" opacity=".35"/><rect x="866" y="384" width="34" height="8" fill="#222"/><polyline points="883,392 883,470 1000,470" fill="none" stroke="#6b6f74" stroke-width="10"/></g>
+  <text x="1000" y="596" text-anchor="end" font-size="11" fill="#fff" font-family="Arial">Groundwater</text>
+</svg>`;
+  }
+  function buildHouse() {
+    const box = $('houseSvg');
+    box.innerHTML = houseSVG();
+    const svg = box.querySelector('svg');
+    HOTSPOTS.forEach(h => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'hs'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', h.n + '. ' + h.label);
+      g.innerHTML = `<title>${h.n}. ${h.label}</title><circle class="ring" cx="${h.x}" cy="${h.y}" r="16"/><circle class="dot" cx="${h.x}" cy="${h.y}" r="16"/><text x="${h.x}" y="${h.y + 5.5}" text-anchor="middle">${h.n}</text>`;
+      g.onmouseenter = () => light(h, true); g.onmouseleave = () => light(h, false);
+      g.onfocus = () => light(h, true); g.onblur = () => light(h, false);
+      g.onclick = () => openTopic(h.topic);
+      g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTopic(h.topic); } };
+      svg.appendChild(g);
+    });
+    $('legend').innerHTML = HOTSPOTS.map(h => `<button data-n="${h.n}"><span class="n">${h.n}</span><span>${esc(h.label)}<br><small style="color:var(--muted)">${esc(T(h.topic).name)}</small></span></button>`).join('');
+    $('legend').querySelectorAll('button').forEach(b => {
+      const h = HOTSPOTS.find(x => x.n === +b.dataset.n);
+      b.onmouseenter = () => light(h, true); b.onmouseleave = () => light(h, false);
+      b.onclick = () => openTopic(h.topic);
+    });
+  }
+  function light(h, on) {
+    const s = document.getElementById(h.sys); if (s) s.classList.toggle('lit', on);
+    const svg = $('houseSvg').querySelector('svg'); if (svg) svg.classList.toggle('dim', on);
+    const b = $('legend').querySelector(`[data-n="${h.n}"]`); if (b) b.classList.toggle('lit', on);
+  }
+
+  // ---------- start screen ----------
+  function buildStart() {
+    $('zones').innerHTML = ZONES.map(z => {
+      const ex = z.experts.map(e => EXPERTS[e].av + ' ' + EXPERTS[e].name).join(' and ');
+      return `<div class="zone"><h3>${z.icon} ${esc(z.name)}</h3><p class="zp">${esc(z.blurb)} · Your experts: ${esc(ex)}</p>
+        <div class="cards">${TOPICS.filter(t => t.z === z.id).map(t => `<button class="card" data-id="${t.id}"><span class="ic">${t.icon}</span><strong>${esc(t.name)}</strong><span>${esc(t.blurb)}</span></button>`).join('')}</div></div>`;
+    }).join('');
+    $('zones').querySelectorAll('.card').forEach(c => c.onclick = () => openTopic(c.dataset.id));
+    $('places').innerHTML = PLACES.map(p => `<button class="place" data-id="${p.id}"><span class="ic">${p.icon}</span><strong>${esc(p.name)}</strong></button>`).join('');
+    $('places').querySelectorAll('.place').forEach(b => b.onclick = () => openPlace(PLACES.find(p => p.id === b.dataset.id)));
+    $('ownTopicGo').onclick = () => {
+      const v = $('ownTopic').value.trim(); if (!v) { toast('Type something to explore first'); return; }
+      openTopic({ id: 'custom-' + v.toLowerCase().replace(/[^a-z0-9]+/g, '-'), z: 'inside', icon: '✨', name: v, blurb: 'A topic you picked', hint: '', photo: v, scene: '', custom: true, experts: ['envsci', 'engineer'] });
+    };
+    $('ownTopic').onkeydown = e => { if (e.key === 'Enter') $('ownTopicGo').click(); };
+    $('ownPlaceGo').onclick = () => {
+      const v = $('ownPlace').value.trim(); if (!v) { toast('Type a place first'); return; }
+      openPlace({ id: 'custom', icon: '✨', name: v, custom: true });
+    };
+    $('ownPlace').onkeydown = e => { if (e.key === 'Enter') $('ownPlaceGo').click(); };
+    $('mSubject').onclick = () => setMode('subject');
+    $('mPlace').onclick = () => setMode('place');
+    $('hearWelcome').onclick = () => speak($('welcomeText').textContent, HOST.voice);
+    $('starterChips').innerHTML = STARTERS.map(q => `<button class="chip">${esc(q)}</button>`).join('');
+    $('starterChips').querySelectorAll('.chip').forEach(c => c.onclick = () => openQuickAsk(c.textContent));
+    $('quickAsk').innerHTML = textBox('qBox', 'Your question', 'Example: Why does my basement smell different from the rest of the house?') +
+      `<div class="listen"><button class="cbtn" id="qSend">Ask the Experts</button><button class="sbtn mic" id="qMic">🎤 Talk</button></div>`;
+    wireTextBox('qBox');
+    $('qSend').onclick = () => { const v = $('qBox').value.trim(); if (!v) { toast('Type or say a question first'); return; } stopMic(); $('qBox').value = ''; openQuickAsk(v); };
+    $('qMic').onclick = () => toggleMic('qBox', 'qMic');
+  }
+  function setMode(m) {
+    $('subjectView').classList.toggle('hidden', m !== 'subject');
+    $('placeView').classList.toggle('hidden', m !== 'place');
+    $('mSubject').className = 'cbtn' + (m === 'subject' ? ' on' : ' alt');
+    $('mPlace').className = 'cbtn' + (m === 'place' ? ' on' : ' alt');
+  }
+  function goStart() {
+    stopAudio(); stopMic();
+    state.topic = null; state.tab = null; state.place = null;
+    show('start');
+  }
+
+  // ---------- topic ----------
+  function topicExperts(t) { return (t.experts || (Z(t.z) || ZONES[0]).experts).map(e => EXPERTS[e]); }
+  function openTopic(idOrObj) {
+    const t = typeof idOrObj === 'string' ? T(idOrObj) : idOrObj;
+    if (!t) return;
+    stopAudio(); stopMic();
+    state.topic = t; state.tab = null; state.chat = [];
+    const z = Z(t.z), ex = topicExperts(t);
+    $('tIcon').textContent = t.icon; $('tName').textContent = t.name; $('tBlurb').textContent = t.blurb;
+    $('tZone').textContent = t.custom ? 'Your Own Topic' : z.name;
+    const welcome = `Welcome to ${t.name}. ${t.custom ? 'Great pick.' : t.blurb + '.'} Today ${ex[0].name}, ${ex[0].title}, and ${ex[1].name}, ${ex[1].title}, will show you what's hidden, explain the everyday puzzles, and follow the journey from start to finish. Pick any of the six ways to explore below.`;
+    $('tWelcome').textContent = welcome;
+    $('tHear').onclick = () => speak(welcome, HOST.voice);
+    $('tPanel').innerHTML = ex.map(e => `<div class="pcard"><div class="av">${e.av}</div><div><b>${esc(e.name)}</b><span>${esc(e.title)}</span></div></div>`).join('');
+    $('tabs1').innerHTML = LENSES.map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
+    $('tabs2').innerHTML = TURN.map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
+    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab').forEach(b => b.onclick = () => openTab(b.dataset.tab));
+    $('panel').innerHTML = `<p class="hook" style="margin:0">Pick one of the six ways to explore above, or jump to Your Turn.</p>`;
+    drawMedia(t);
+    show('topic');
+  }
+
+  function drawMedia(t) {
+    const rp = $('realPhoto'), ai = $('aiImage');
+    rp.innerHTML = `<div><div class="big">${t.icon}</div><div>Looking for a real photo...</div></div>`;
+    fetchPhoto(t.photo || t.name, t.photo || t.name, t.name, !t.custom).then(d => {
+      if (state.topic !== t) return;
+      if (d && d.found) {
+        rp.innerHTML = `<img src="${esc(d.src)}" alt="${esc(d.title)}"><span class="lbl">Real Photo</span><span class="credit">${esc(d.title)} · ${esc(d.artist)} · ${esc(d.license)} · <a href="${esc(d.page)}" target="_blank" rel="noopener">source</a></span>`;
+        rp.querySelector('img').onclick = () => zoomImg(d.src);
+      } else {
+        rp.innerHTML = `<div><div class="big">${t.icon}</div><div>No free real photo found here.<br>Try Find More Photos below.</div></div>`;
+      }
+    });
+    ai.innerHTML = `<div><div class="big">🖼️</div><button class="cbtn cop" id="aiGo">See a Realistic AI Image</button><div style="font-size:13px;margin-top:6px">Takes about 20 to 40 seconds</div></div>`;
+    $('aiGo').onclick = () => drawAI(t, false);
+  }
+  async function drawAI(t, fresh) {
+    const ai = $('aiImage');
+    ai.innerHTML = `<div><div class="hourglass">⏳</div><div>Creating a realistic picture...</div></div>`;
+    const prompt = t.scene || ('A realistic, everyday scene showing ' + t.name + ' in or around an ordinary home');
+    const key = 'topic-' + t.id;
+    try {
+      const r = await fetch('/api/images', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, key, fresh }) });
+      const d = await r.json();
+      if (state.topic !== t) return;
+      if (!r.ok || !d.src) throw new Error(d.error || 'No picture');
+      ai.innerHTML = `<img src="${d.src}" alt="Realistic AI image of ${esc(t.name)}"><span class="lbl">Realistic AI Image</span><button class="sbtn newimg" id="aiNew">↻ New Image</button>`;
+      ai.querySelector('img').onclick = () => zoomImg(d.src);
+      $('aiNew').onclick = () => drawAI(t, true);
+      if (d.src.length >= 950000) shrinkAndSave(d.src, key);
+    } catch (e) {
+      ai.innerHTML = `<div><div class="big">🖼️</div><div>The picture didn't come through.</div><button class="cbtn cop" id="aiGo">Try Again</button></div>`;
+      $('aiGo').onclick = () => drawAI(t, fresh);
+    }
+  }
+  function shrinkAndSave(src, key) {
+    const img = new Image();
+    img.onload = () => {
+      const w = Math.min(1024, img.width), h = Math.round(img.height * w / img.width);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const jpg = c.toDataURL('image/jpeg', 0.78);
+      fetch('/api/images', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: 'save', key, src: jpg }) }).catch(() => {});
+    };
+    img.src = src;
+  }
+
+  function openTab(id) {
+    stopAudio(); stopMic();
+    state.tab = id;
+    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+    if (id === 'ask') return renderAsk();
+    if (id === 'report') return renderReportStart();
+    if (id === 'terms') return loadTerms();
+    loadLens(id);
+  }
+
+  async function loadLens(id) {
+    const t = state.topic, p = $('panel');
+    const idx = LENSES.findIndex(l => l.id === id);
+    const ex = topicExperts(t)[idx % 2];
+    const ck = t.id + ':' + id;
+    p.innerHTML = waiting(`${ex.name}, ${ex.title}, is getting ready...`);
+    try {
+      const d = state.cache[ck] || await api(topicBody({ mode: 'lens', lens: id }));
+      if (state.topic !== t || state.tab !== id) return;
+      if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
+      state.cache[ck] = d;
+      const R = { hidden: rHidden, why: rWhy, journey: rJourney, whatif: rWhatIf, then: rThen, try: rTry }[id];
+      const out = R(d);
+      p.innerHTML = `<h3>${esc(d.title || LENSES[idx].label)}</h3><p class="hook">${rich(d.intro)}</p>${speakerHTML(ex)}${out.html}${termsHTML(d.terms)}`;
+      state.lastText = out.speech;
+      $('lListen').onclick = () => speak(out.speech, ex.voice);
+      if (out.wire) out.wire();
+    } catch (e) {
+      p.innerHTML = `<div class="err">${esc(e.message)}</div><div class="listen"><button class="cbtn" id="retry">Try Again</button></div>`;
+      $('retry').onclick = () => loadLens(id);
+    }
+  }
+  function termsHTML(terms) {
+    const ts = arr(terms); if (!ts.length) return '';
+    return `<div class="kw"><h4>📖 Key words in this section</h4><div class="kwgrid">${ts.map(k => `<div><strong>${esc(k.term)}</strong>: ${rich(k.meaning)}</div>`).join('')}</div></div>`;
+  }
+  const paras = a => arr(a).map(x => `<p>${rich(x)}</p>`).join('');
+
+  // --- lens renderers (each returns html + speech) ---
+  function rHidden(d) {
+    const cols = ['#173f27', '#1f5132', '#2c6b45', '#3f8f4f', '#5a9e5a', '#7a8f3f', '#8a6a3a', '#7a5233'];
+    const layers = arr(d.layers);
+    const dia = layers.length ? `<div class="diagram"><p class="dt">Diagram: the hidden parts, in order</p><div class="layers">${layers.map((l, i) => `<div class="layer" style="background:${cols[i % cols.length]}"><span class="ln">${i + 1}</span><div><strong>${esc(l.name)}</strong><span>${rich(l.what)}</span></div></div>`).join('')}</div></div>` : '';
+    return {
+      html: dia + paras(d.paragraphs) + (d.didyouknow ? `<div class="dyk"><b>Did you know?</b> ${rich(d.didyouknow)}</div>` : ''),
+      speech: plain(d.intro) + ' ' + arr(d.paragraphs).map(plain).join(' ') + (d.didyouknow ? ' Did you know? ' + plain(d.didyouknow) : '')
+    };
+  }
+  function rWhy(d) {
+    const ps = arr(d.puzzles);
+    const ex = topicExperts(state.topic)[1];
+    return {
+      html: ps.map((x, i) => `<div class="qa"><div class="q">${i + 1}. ${esc(x.q)}</div><p>${rich(x.a)}</p><div class="meta"><button class="sbtn" data-say="${i}">🔊 Hear This One</button></div></div>`).join(''),
+      speech: ps.map(x => plain(x.q) + ' ' + plain(x.a)).join(' '),
+      wire: () => document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const x = ps[+b.dataset.say]; speak(plain(x.q) + ' ' + plain(x.a), ex.voice); })
+    };
+  }
+  function rJourney(d) {
+    const steps = arr(d.steps);
+    const dia = d.cycle ? cycleSVG(steps) : `<div class="diagram"><p class="dt">Diagram: the journey, step by step</p><div class="flow">${steps.map((s, i) => `<div class="fstep"><span class="num">${i + 1}</span><strong>${esc(s.step)}</strong>${rich(s.what)}</div>`).join('')}</div></div>`;
+    const list = d.cycle ? `<ol>${steps.map(s => `<li><b>${esc(s.step)}</b>: ${rich(s.what)}</li>`).join('')}</ol>` : '';
+    return {
+      html: dia + list + paras(d.paragraphs),
+      speech: plain(d.intro) + ' ' + steps.map((s, i) => 'Step ' + (i + 1) + ', ' + plain(s.step) + '. ' + plain(s.what)).join(' ') + ' ' + arr(d.paragraphs).map(plain).join(' ')
+    };
+  }
+  function wrapWords(s, max) {
+    const words = String(s).split(/\s+/); const lines = []; let cur = '';
+    words.forEach(w => { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+    if (cur) lines.push(cur);
+    return lines.slice(0, 3);
+  }
+  function cycleSVG(steps) {
+    const n = steps.length || 1, cx = 300, cy = 300, R = 210;
+    const pts = steps.map((s, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), a }; });
+    let arcs = '';
+    pts.forEach((p, i) => {
+      const a1 = p.a + 0.22, a2 = p.a + 2 * Math.PI / n - 0.22;
+      const x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1), x2 = cx + R * Math.cos(a2), y2 = cy + R * Math.sin(a2);
+      arcs += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#b8692e" stroke-width="4" marker-end="url(#cyArrow)"/>`;
+    });
+    const nodes = steps.map((s, i) => {
+      const p = pts[i], lines = wrapWords(s.step, 14);
+      return `<g><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="54" fill="#e4efe0" stroke="#3f8f4f" stroke-width="3"/><circle cx="${(p.x - 40).toFixed(1)}" cy="${(p.y - 40).toFixed(1)}" r="13" fill="#b8692e"/><text x="${(p.x - 40).toFixed(1)}" y="${(p.y - 35.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Arial">${i + 1}</text>${lines.map((l, j) => `<text x="${p.x.toFixed(1)}" y="${(p.y + (j - (lines.length - 1) / 2) * 16 + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5132" font-family="Arial">${esc(l)}</text>`).join('')}</g>`;
+    }).join('');
+    return `<div class="diagram cycle"><p class="dt">Diagram: the cycle</p><svg viewBox="0 0 600 600" role="img" aria-label="Cycle diagram"><defs><marker id="cyArrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#b8692e"/></marker></defs><circle cx="300" cy="300" r="100" fill="#fbf8ef" stroke="#d8e4d2" stroke-width="2"/><text x="300" y="296" text-anchor="middle" font-size="16" font-weight="800" fill="#b8692e" font-family="Georgia">The cycle</text><text x="300" y="318" text-anchor="middle" font-size="13" fill="#55645a" font-family="Arial">goes round and round</text>${arcs}${nodes}</svg></div>`;
+  }
+  function rWhatIf(d) {
+    const sc = arr(d.scenarios);
+    return {
+      html: sc.map(s => `<div class="scen"><h4>💭 ${esc(s.what)}</h4><p style="margin:0">${rich(s.happens)}</p></div>`).join(''),
+      speech: sc.map(s => plain(s.what) + ' ' + plain(s.happens)).join(' ')
+    };
+  }
+  function rThen(d) {
+    const cols = [['then', '🕰️ Then'], ['now', '🏠 Now'], ['tomorrow', '🚀 Tomorrow']];
+    const cmp = arr(d.compare);
+    const table = cmp.length ? `<div class="diagram"><p class="dt">Diagram: side by side</p><table class="cmp"><tr><th></th><th>Then</th><th>Now</th><th>Tomorrow</th></tr>${cmp.map(r => `<tr><td>${esc(r.thing)}</td><td>${esc(r.then)}</td><td>${esc(r.now)}</td><td>${esc(r.tomorrow)}</td></tr>`).join('')}</table></div>` : '';
+    return {
+      html: table + `<div class="tnt">${cols.map(([k, lab]) => { const c = d[k] || {}; return `<div class="col"><h4>${lab}</h4><div class="era">${esc(c.era || '')}</div>${paras(c.paragraphs)}</div>`; }).join('')}</div>`,
+      speech: cols.map(([k, lab]) => { const c = d[k] || {}; return lab.replace(/^\S+\s/, '') + '. ' + arr(c.paragraphs).map(plain).join(' '); }).join(' ')
+    };
+  }
+  function rTry(d) {
+    const acts = arr(d.activities);
+    return {
+      html: acts.map(a => `<div class="act"><h4>🧪 ${esc(a.name)}</h4><div class="ex"><b>You need:</b> ${esc(a.need)}</div><ol>${arr(a.steps).map(s => `<li>${rich(s)}</li>`).join('')}</ol><p style="margin:0"><b>What you'll notice:</b> ${rich(a.see)}</p></div>`).join('') + (d.safety ? `<div class="dyk"><b>Safety first:</b> ${rich(d.safety)}</div>` : ''),
+      speech: acts.map(a => plain(a.name) + '. You need ' + plain(a.need) + '. ' + arr(a.steps).map(plain).join(' ') + ' ' + plain(a.see)).join(' ') + ' ' + plain(d.safety)
+    };
+  }
+
+  // ---------- Key Terms ----------
+  async function loadTerms() {
+    const t = state.topic, p = $('panel'), ck = t.id + ':terms';
+    p.innerHTML = waiting('Gathering the key terms...');
+    try {
+      const d = state.cache[ck] || await api(topicBody({ mode: 'terms' }));
+      if (state.topic !== t || state.tab !== 'terms') return;
+      if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
+      state.cache[ck] = d;
+      const ts = arr(d.terms);
+      p.innerHTML = `<h3>📖 Key Terms</h3><p class="hook">The words to know for ${esc(t.name)}, in plain English.</p><div class="listen"><button class="cbtn" id="tListen">🔊 Listen</button></div>
+        <div class="gloss">${ts.map(k => `<div><strong style="color:var(--forest)">${esc(k.term)}</strong>: ${rich(k.meaning)}${k.example ? `<br><span class="ex">Example: ${esc(k.example)}</span>` : ''}</div>`).join('')}</div>`;
+      $('tListen').onclick = () => speak(ts.map(k => plain(k.term) + '. ' + plain(k.meaning)).join(' '), HOST.voice);
+    } catch (e) { p.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  }
+
+  // ---------- text boxes + mic ----------
+  function textBox(id, label, example) {
+    return `<label for="${id}" style="font-weight:700;color:var(--forest)">${label}</label><p class="ex" style="margin:0 0 6px">${example}</p>
+      <div class="erasebox" id="${id}Erase"></div>
+      <textarea id="${id}"></textarea>
+      <div class="tbtns"><button class="mini" id="${id}EraseBtn">Erase (tap a word)</button><button class="mini" id="${id}Clear">Clear</button></div>`;
+  }
+  function wireTextBox(id) {
+    const ta = $(id), box = $(id + 'Erase'), btn = $(id + 'EraseBtn');
+    const draw = () => {
+      const words = ta.value.split(/\s+/).filter(Boolean);
+      box.innerHTML = words.length ? words.map((w, i) => `<span data-i="${i}">${esc(w)}</span>`).join('') : '<em style="color:var(--muted);font-size:14px">Nothing to erase</em>';
+      box.querySelectorAll('span').forEach(sp => sp.onclick = () => { const ws = ta.value.split(/\s+/).filter(Boolean); ws.splice(+sp.dataset.i, 1); ta.value = ws.join(' '); draw(); });
+    };
+    btn.onclick = () => { const on = box.style.display === 'flex'; box.style.display = on ? 'none' : 'flex'; btn.classList.toggle('on', !on); if (!on) draw(); };
+    $(id + 'Clear').onclick = () => { ta.value = ''; if (box.style.display === 'flex') draw(); };
+    ta.addEventListener('input', () => { if (box.style.display === 'flex') draw(); });
+  }
+  const mic = { rec: null, on: false, base: '', ta: '', btn: '' };
+  function toggleMic(ta, btn) { mic.on ? stopMic() : startMic(ta, btn); }
+  function startMic(taId, btnId) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast('Talking works in Chrome, Edge and Safari'); return; }
+    mic.ta = taId; mic.btn = btnId;
+    const ta = $(taId); mic.base = ta.value ? ta.value.trim() + ' ' : '';
+    mic.rec = new SR(); mic.rec.lang = 'en-US'; mic.rec.continuous = true; mic.rec.interimResults = true;
+    mic.rec.onresult = e => {
+      let fin = '', interim = '';
+      for (let i = 0; i < e.results.length; i++) { const tx = e.results[i][0].transcript; if (e.results[i].isFinal) fin += tx + ' '; else interim += tx; }
+      ta.value = (mic.base + fin + interim).replace(/\s+/g, ' ').trimStart();
+    };
+    mic.rec.onend = () => { if (mic.on) { mic.base = ta.value ? ta.value.trim() + ' ' : ''; try { mic.rec.start(); } catch (e) {} } };
+    mic.rec.onerror = ev => { if (ev.error === 'not-allowed') { toast('Please allow the microphone'); stopMic(); } };
+    mic.on = true; try { mic.rec.start(); } catch (e) {}
+    const b = $(btnId); if (b) { b.classList.add('on'); b.textContent = '🎤 Listening... (press Ask when done)'; }
+  }
+  function stopMic() {
+    mic.on = false;
+    if (mic.rec) { try { mic.rec.stop(); } catch (e) {} mic.rec = null; }
+    const b = mic.btn && $(mic.btn); if (b) { b.classList.remove('on'); b.textContent = '🎤 Talk'; }
+  }
+
+  // ---------- Ask the Experts (shared chat renderer) ----------
+  function chatBlock(prefix, example) {
+    return `<div class="chat" id="${prefix}Chat"></div>
+      ${textBox(prefix + 'Box', 'Your question', example)}
+      <div class="listen"><button class="cbtn" id="${prefix}Send">Ask</button><button class="sbtn mic" id="${prefix}Mic">🎤 Talk</button><button class="sbtn" id="${prefix}Listen">🔊 Listen to Last Answer</button></div>
+      <p class="ex">The mic stays on through pauses until you press Ask. For anything electrical, gas, structural or health related, ask a licensed professional or your doctor.</p>`;
+  }
+  function wireChat(prefix, list, bodyFn) {
+    wireTextBox(prefix + 'Box');
+    const draw = () => {
+      const c = $(prefix + 'Chat'); if (!c) return;
+      c.innerHTML = list.map(m => m.role === 'user' ? `<div class="msg you">${esc(m.text)}</div>`
+        : `<div class="msg pan">${m.ex ? `<div class="by"><span style="font-size:22px">${m.ex.av}</span><span><b>${esc(m.ex.name)}</b>, ${esc(m.ex.title)}</span><button class="mini" data-hear="${list.indexOf(m)}">🔊 Hear</button></div>` : ''}${m.html}${m.more && m.more.length ? `<div class="chips">${m.more.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}</div>`).join('');
+      c.querySelectorAll('.chip').forEach(ch => ch.onclick = () => { $(prefix + 'Box').value = ch.dataset.q; send(); });
+      c.querySelectorAll('[data-hear]').forEach(b => b.onclick = () => { const m = list[+b.dataset.hear]; speak(m.text, m.ex ? m.ex.voice : HOST.voice); });
+    };
+    const send = async () => {
+      stopMic();
+      const ta = $(prefix + 'Box'); const q = ta.value.trim();
+      if (!q) { toast('Type or say a question first'); return; }
+      list.push({ role: 'user', text: q }); ta.value = ''; draw();
+      const c = $(prefix + 'Chat'); const w = document.createElement('div'); w.className = 'msg pan'; w.innerHTML = '<span class="hourglass" style="font-size:22px">⏳</span> The panel is thinking...'; c.appendChild(w);
+      try {
+        const d = await api(Object.assign(bodyFn(), { mode: 'ask', question: q, history: list.slice(0, -1).map(m => ({ role: m.role, text: m.text })) }));
+        const ex = EXPERTS[d.expert] || EXPERTS.envsci;
+        if (d.unknown) list.push({ role: 'pan', text: d.message, html: `<p>${esc(d.message)}</p>` });
+        else if (d.clarify) list.push({ role: 'pan', ex, text: d.clarify, html: `<p><b>Quick question:</b> ${rich(d.clarify)}</p>` });
+        else { const ps = arr(d.answer); list.push({ role: 'pan', ex, text: ps.map(plain).join(' '), html: ps.map(x => `<p>${rich(x)}</p>`).join(''), more: arr(d.more).slice(0, 3) }); }
+      } catch (e) { list.push({ role: 'pan', text: e.message, html: `<p class="err">${esc(e.message)}</p>` }); }
+      draw();
+      const last = list[list.length - 1]; if (last && last.ex && last.text) speak(last.text, last.ex.voice);
+    };
+    $(prefix + 'Send').onclick = send;
+    $(prefix + 'Mic').onclick = () => toggleMic(prefix + 'Box', prefix + 'Mic');
+    $(prefix + 'Listen').onclick = () => { const last = [...list].reverse().find(m => m.role === 'pan'); if (last) speak(last.text, last.ex ? last.ex.voice : HOST.voice); else toast('Ask a question first'); };
+    draw();
+    return send;
+  }
+  function renderAsk() {
+    const t = state.topic, ex = topicExperts(t);
+    $('panel').innerHTML = `<h3>💬 Ask the Experts</h3><p class="hook">Ask anything about ${esc(t.name)}. ${esc(ex[0].name)} and ${esc(ex[1].name)} are here, and the rest of the panel can jump in.</p>` + chatBlock('ask', 'Example: Why does my house feel drafty even with the windows closed?');
+    wireChat('ask', state.chat, () => {
+      const ctx = Object.keys(state.cache).filter(k => k.startsWith(t.id + ':')).map(k => plain(JSON.stringify(state.cache[k]))).join(' ').slice(0, 1400);
+      return topicBody({ context: ctx, panel: Object.keys(EXPERTS) });
+    });
+  }
+  function openQuickAsk(q) {
+    stopAudio(); stopMic();
+    state.topic = null; state.place = null;
+    $('askPanel').innerHTML = chatBlock('gen', 'Example: Why do streetlights look different than they used to?');
+    const send = wireChat('gen', state.qchat, () => ({ topic: '', panel: Object.keys(EXPERTS) }));
+    show('askScreen');
+    if (q) { $('genBox').value = q; send(); }
+  }
+
+  // ---------- Places ----------
+  async function openPlace(pl) {
+    stopAudio(); stopMic();
+    state.place = pl; state.topic = null; state.pchat = [];
+    $('pIcon').textContent = pl.icon; $('pName').textContent = pl.name; $('pIntro').textContent = '';
+    show('placeScreen');
+    const p = $('placePanel');
+    p.innerHTML = waiting(`The panel is walking into the ${pl.name.toLowerCase()}...`);
+    try {
+      const d = await api({ mode: 'place', place: pl.name, custom: !!pl.custom, topics: TOPICS.map(t => t.id + ' (' + t.name + ')').join(', ') });
+      if (state.place !== pl) return;
+      if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
+      $('pIntro').textContent = plain(d.intro);
+      const items = arr(d.items);
+      p.innerHTML = `<div class="host" style="margin-top:0"><div class="av">🧑‍🏫</div><div style="flex:1"><div class="who"><b>Mr. Paul</b> says</div><p>${rich(d.intro)}</p><button class="sbtn" id="pHear">🔊 Hear Mr. Paul</button></div></div>
+        <h3>10 Things to Know About the ${esc(pl.name)}</h3>
+        ${items.map((it, i) => { const ex = EXPERTS[it.expert] || EXPERTS.envsci; const tp = T(it.topic); return `<div class="qa"><div class="q">${i + 1}. ${esc(it.q)}</div><p>${rich(it.a)}</p><div class="meta"><span style="font-size:20px">${ex.av}</span><span>${esc(ex.name)}, ${esc(ex.title)}</span><button class="sbtn" data-say="${i}">🔊 Hear ${esc(ex.name)}</button>${tp ? `<button class="sbtn" data-topic="${tp.id}">${tp.icon} Explore: ${esc(tp.name)}</button>` : ''}</div></div>`; }).join('')}
+        <h3 style="margin-top:18px">💬 Ask About the ${esc(pl.name)}</h3>` + chatBlock('pl', 'Example: Why does this room always feel colder than the rest of the house?');
+      $('pHear').onclick = () => speak(plain(d.intro), HOST.voice);
+      p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const it = items[+b.dataset.say]; const ex = EXPERTS[it.expert] || EXPERTS.envsci; speak(plain(it.q) + ' ' + plain(it.a), ex.voice); });
+      p.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => openTopic(b.dataset.topic));
+      wireChat('pl', state.pchat, () => ({ topic: pl.name, hint: 'a room or place: ' + pl.name, context: items.map(it => plain(it.q)).join(' ').slice(0, 1000), panel: Object.keys(EXPERTS) }));
+    } catch (e) {
+      p.innerHTML = `<div class="err">${esc(e.message)}</div><div class="listen"><button class="cbtn" id="pRetry">Try Again</button></div>`;
+      $('pRetry').onclick = () => openPlace(pl);
+    }
+  }
+
+  // ---------- Full Report ----------
+  function renderReportStart() {
+    $('panel').innerHTML = `<h3>📄 Full Report</h3><p class="hook">A complete, double-length guide to ${esc(state.topic.name)} you can read, print, keep, or hand to another AI for a second look.</p>
+      <div class="listen"><button class="cbtn" id="repGo">Write My Full Report</button></div>`;
+    $('repGo').onclick = loadReport;
+  }
+  async function loadReport() {
+    const t = state.topic, p = $('panel'), ck = t.id + ':report';
+    p.innerHTML = waiting('Writing your full report. This one takes a little longer...');
+    try {
+      const d = state.cache[ck] || await api(topicBody({ mode: 'report' }));
+      if (state.topic !== t || state.tab !== 'report') return;
+      if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
+      state.cache[ck] = d;
+      const textOut = [d.title, plain(d.summary)].concat(arr(d.sections).map(s => '\n' + s.heading + '\n' + arr(s.paragraphs).map(plain).join('\n\n'))).concat(['\nGlossary', ...arr(d.glossary).map(g => plain(g.term) + ': ' + plain(g.meaning))]).join('\n');
+      p.innerHTML = `<div class="report"><h3>${esc(d.title)}</h3><p class="hook">${rich(d.summary)}</p>
+        <div class="listen"><button class="cbtn" id="rListen">🔊 Listen</button><button class="sbtn" id="rCopy">Copy Report</button><button class="sbtn" id="rAI">Copy for Another AI</button><button class="sbtn" id="rPrint">Print</button></div>
+        ${arr(d.sections).map(s => `<h4>${esc(s.heading)}</h4>${paras(s.paragraphs)}`).join('')}
+        <h4>Glossary</h4><div class="gloss">${arr(d.glossary).map(g => `<div><strong style="color:var(--forest)">${esc(g.term)}</strong>: ${rich(g.meaning)}</div>`).join('')}</div>
+        <div class="dyk"><b>Note:</b> ${rich(d.note || 'Facts change over time. For anything electrical, gas, structural or health related, ask a licensed professional or your doctor.')}</div>
+        <div class="dyk" style="background:#fff"><b>Want another look?</b> Copy this report into ChatGPT, Gemini or another AI for a second perspective.<div class="listen" style="margin:8px 0 0"><button class="cbtn" id="rAI2">Copy for Another AI</button></div></div></div>`;
+      const aiText = `Here is a report about ${t.name} from Our Living Environment on Learn...Wow!. Please give me another perspective and add anything important that's missing.\n\n` + textOut;
+      $('rListen').onclick = () => speak(plain(d.summary) + ' ' + arr(d.sections).map(s => s.heading + '. ' + arr(s.paragraphs).map(plain).join(' ')).join(' '), HOST.voice);
+      $('rCopy').onclick = () => copy(textOut, 'Report copied');
+      $('rAI').onclick = $('rAI2').onclick = () => copy(aiText, 'Copied. Paste it into another AI.');
+      $('rPrint').onclick = () => window.print();
+    } catch (e) { p.innerHTML = `<div class="err">${esc(e.message)}</div><div class="listen"><button class="cbtn" id="retry">Try Again</button></div>`; $('retry').onclick = loadReport; }
+  }
+
+  // ---------- Voice (read aloud, each speaker has a voice) ----------
+  function chunkText(t) {
+    const parts = String(t).replace(/\s+/g, ' ').match(/[^.!?]+[.!?]*\s*/g) || [t];
+    const out = []; let cur = '';
+    parts.forEach(s => { if ((cur + s).length > 1600) { if (cur) out.push(cur.trim()); cur = s; } else cur += s; });
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function speak(text, voice) {
+    stopAudio();
+    const a = state.audio;
+    a.voice = voice || HOST.voice;
+    a.chunks = chunkText(text); a.queue = a.chunks.slice(); a.paused = false;
+    $('bPause').textContent = '❚❚ Pause';
+    toast('Getting the voice ready...');
+    playNext();
+  }
+  async function playNext() {
+    const a = state.audio;
+    if (!a.queue.length) { a.el = null; return; }
+    const text = a.queue.shift();
+    try {
+      const r = await fetch('/api/speak', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, voice: a.voice }) });
+      if (!r.ok) throw new Error('voice');
+      const blob = await r.blob();
+      if (!a.chunks.length) return;
+      const el = new Audio(URL.createObjectURL(blob));
+      a.el = el; el.onended = playNext;
+      el.volume = +$('vol').value; el.defaultPlaybackRate = el.playbackRate = $('slow').classList.contains('on') ? 0.85 : 1;
+      if (!a.paused) el.play().catch(() => {});
+    } catch (e) { toast('The voice is resting right now. Please try again.'); }
+  }
+  function stopAudio() {
+    const a = state.audio;
+    a.queue = []; a.chunks = [];
+    if (a.el) { a.el.pause(); a.el = null; }
+    a.paused = false; $('bPause').textContent = '❚❚ Pause';
+  }
+
+  // ---------- control bar ----------
+  $('bStart').onclick = goStart;
+  $('bClose').onclick = () => {
+    stopAudio(); stopMic();
+    if (!state.topic) { goStart(); return; }
+    document.querySelectorAll('#tabs1 .tab, #tabs2 .tab').forEach(b => b.classList.remove('on'));
+    state.tab = null;
+    $('panel').innerHTML = `<p class="hook" style="margin:0">Closed. Pick any tab above to keep exploring ${esc(state.topic.name)}.</p>`;
+  };
+  $('bRestart').onclick = () => {
+    const a = state.audio;
+    if (a.el || a.chunks.length) { speak(a.chunks.join(' '), a.voice); return; }
+    if (state.topic && state.tab) { if (state.tab === 'ask') state.chat = []; openTab(state.tab); return; }
+    if (state.place) { openPlace(state.place); return; }
+    toast('Nothing to restart yet');
+  };
+  $('bPause').onclick = () => {
+    const a = state.audio; if (!a.el) { toast('Nothing is playing'); return; }
+    if (a.paused) { a.paused = false; a.el.play().catch(() => {}); $('bPause').textContent = '❚❚ Pause'; }
+    else { a.paused = true; a.el.pause(); $('bPause').textContent = '▶ Resume'; }
+  };
+  $('bStop').onclick = () => { stopAudio(); stopMic(); };
+
+  const ZOOMS = [1, 1.15, 1.3]; let zi = 0;
+  function applyZoom() { document.querySelectorAll('.wrap').forEach(el => el.style.zoom = ZOOMS[zi]); toast(['Regular', 'Large', 'Extra Large'][zi] + ' text'); }
+  $('szUp').onclick = () => { if (zi < ZOOMS.length - 1) { zi++; applyZoom(); } };
+  $('szDown').onclick = () => { if (zi > 0) { zi--; applyZoom(); } };
+  $('vol').oninput = () => { if (state.audio.el) state.audio.el.volume = +$('vol').value; };
+  $('slow').onclick = () => { const on = $('slow').classList.toggle('on'); if (state.audio.el) state.audio.el.playbackRate = on ? 0.85 : 1; toast(on ? 'Slower voice' : 'Normal speed'); };
+
+  buildBanner();
+  buildHouse();
+  buildStart();
+})();
+
+// "Find More Photos below": asks the website page to scroll down to the Find More Photos section (CSS ID "photos")
+function lwMorePhotos(){ try { parent.postMessage({ lwScrollPhotos: true }, "*"); } catch (e) {} }
+</script>
+</body>
+</html>
