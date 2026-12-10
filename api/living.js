@@ -83,6 +83,22 @@ Exactly 4 activities. Observation-only or very safe. Nothing with electricity, g
   }
 };
 
+// Extra lenses for Our Planet's Health and How We Live Affects It topics
+LENSES.concern = {
+  tokens: 2800,
+  ask: `Write WHY SCIENTISTS ARE CONCERNED: explain, as science and not politics, why scientists see this as a concern.
+Cover: what scientists are measuring and how they know (instruments, satellites, long-term records), what has changed compared with the past, why it matters for nature and for people's everyday lives (food, water, health, homes, costs), and what scientists are still studying or are less certain about. Calm and factual, never alarmist. Round numbers and name the kind of source (for example NASA, NOAA, the UN's climate panel, WWF).
+JSON: {"title":"short title","intro":"one sentence","evidence":[{"what":"short name of a sign scientists measure","how":"one or two sentences on how they measure it and what it shows"}],"paragraphs":["exactly 3 paragraphs, 4 to 5 sentences each, on why it matters"],"studying":"2 to 3 sentences on what scientists are still learning or debating",${TERMS_FIELD}}
+"evidence" has exactly 4 entries.`
+};
+LENSES.working = {
+  tokens: 2600,
+  ask: `Write WHAT'S BEING DONE: the many kinds of solutions people are using for this, as science and engineering, not politics.
+Include examples from different countries, from communities and companies, and simple things a household can do. Be realistic about what each solution can and can't do.
+JSON: {"title":"short title","intro":"one sentence","solutions":[{"name":"short name","where":"where it is being used (country, region or setting)","what":"2 to 3 sentences on how it works and what it achieves"}],"athome":["4 simple, realistic things a household can do"],${TERMS_FIELD}}
+"solutions" has exactly 6 entries.`
+};
+
 async function callClaude(model, system, messages, maxTokens, waitMs) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), waitMs || 80000);
