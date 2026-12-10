@@ -205,11 +205,13 @@ Exactly 12 terms, most useful first.`;
     if (mode === 'place') {
       if (!place) return res.status(400).json({ error: 'Pick a place first.' });
       const topics = clip(body.topics, 900);
-      const key = PFX + 'place:' + norm(place);
+      const key = PFX + 'place:' + (body.kind === 'planet' ? 'planet:' : '') + norm(place);
       const saved = body.custom ? null : await kvGet(key);
       if (saved) return res.status(200).json(Object.assign({ saved: true }, saved));
       const ask = `PLACE: ${place}${body.custom ? ' (the visitor typed this place themselves)' : ''}
-Reveal 10 interesting things to learn about this place: everyday things people notice there but rarely understand (for example, in a bathroom: why mirrors fog up, how a drain trap blocks sewer gas, why tile feels colder than carpet).
+${body.kind === 'planet'
+  ? 'This is a place on our planet (a natural or human landscape). Reveal 10 interesting things to learn about it: how it works, what lives there, why it matters to people everywhere, what is changing there and why (science, not politics), and what is helping (for example, for a coral reef: how coral builds reefs, why reefs turn white, how reefs protect coastlines).'
+  : 'Reveal 10 interesting things to learn about this place: everyday things people notice there but rarely understand (for example, in a bathroom: why mirrors fog up, how a drain trap blocks sewer gas, why tile feels colder than carpet).'}
 Panel ids: builder, envsci, engineer, naturalist, planner, climate.
 Topic ids you can link to: ${topics}
 JSON: {"intro":"2 sentences inviting the visitor into this place","items":[{"q":"the question, ending with ?","a":"a clear 3 to 4 sentence answer with key words in <b></b>","expert":"the best panel id to answer it","topic":"the best matching topic id from the list, or empty"}]}
