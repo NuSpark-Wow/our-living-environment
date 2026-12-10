@@ -175,6 +175,7 @@
   .fstep .num{position:absolute;top:-11px;left:-9px;width:24px;height:24px;border-radius:50%;background:var(--copper);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
   .fstep:after{content:"➜";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--copper);font-size:18px}
   .fstep:last-child:after{display:none}
+  .fstep.noarrow:after{display:none!important}
   @media (min-width:761px){.fstep:nth-child(4n):after{content:"⤵";right:auto;left:50%;top:auto;bottom:-24px;transform:none}}
   @media (max-width:760px){.fstep:nth-child(2n):after{content:"⤵";right:auto;left:50%;top:auto;bottom:-24px;transform:none}}
   .cycle svg{width:100%;max-width:560px;display:block;margin:0 auto}
@@ -358,7 +359,7 @@
       <div class="frame" id="aiImage"></div>
     </div>
     <p class="morephotos">Want more real photos? <button onclick="lwMorePhotos()">📷 Find More Photos below</button></p>
-    <div class="tabrow"><p class="rl">Six Ways to Explore</p><div class="tabs" id="tabs1"></div></div>
+    <div class="tabrow"><p class="rl" id="waysLabel">Six Ways to Explore</p><div class="tabs" id="tabs1"></div></div>
     <div class="tabrow"><p class="rl">Your Turn</p><div class="tabs" id="tabs2"></div></div>
     <div class="panel" id="panel"></div>
   </section>
@@ -477,8 +478,12 @@
     { id: 'journey', icon: '🧭', label: 'Follow the Journey' },
     { id: 'whatif', icon: '💭', label: 'What If?' },
     { id: 'then', icon: '⏳', label: 'Then, Now & Tomorrow' },
-    { id: 'try', icon: '🧪', label: 'Try It Where You Live' }
+    { id: 'try', icon: '🧪', label: 'Try It Where You Live' },
+    { id: 'concern', icon: '🔬', label: 'Why Scientists Are Concerned', planet: true },
+    { id: 'working', icon: '🌱', label: "What's Being Done", planet: true }
   ];
+  const isPlanet = t => ['planet', 'living'].includes(t.z);
+  const topicLenses = t => LENSES.filter(l => !l.planet || isPlanet(t));
   const TURN = [
     { id: 'terms', icon: '📖', label: 'Key Terms' },
     { id: 'ask', icon: '💬', label: 'Ask the Experts' },
@@ -843,11 +848,12 @@
     const z = Z(t.z), ex = topicExperts(t);
     $('tIcon').textContent = t.icon; $('tName').textContent = t.name; $('tBlurb').textContent = t.blurb;
     $('tZone').textContent = t.custom ? 'Your Own Topic' : z.name;
-    const welcome = `Welcome to ${t.name}. ${t.custom ? 'Great pick.' : t.blurb + '.'} Today ${ex[0].name}, ${ex[0].title}, and ${ex[1].name}, ${ex[1].title}, will show you what's hidden, explain the everyday puzzles, and follow the journey from start to finish. Pick any of the six ways to explore below.`;
+    const welcome = `Welcome to ${t.name}. ${t.custom ? 'Great pick.' : t.blurb + '.'} Today ${ex[0].name}, ${ex[0].title}, and ${ex[1].name}, ${ex[1].title}, will show you what's hidden, explain the everyday puzzles, and follow the journey from start to finish. Pick any of the ${isPlanet(t) ? 'eight' : 'six'} ways to explore below.`;
     $('tWelcome').textContent = welcome;
     $('tHear').onclick = () => speak(welcome, HOST.voice);
     $('tPanel').innerHTML = ex.map(e => `<div class="pcard"><div class="av">${e.av}</div><div><b>${esc(e.name)}</b><span>${esc(e.title)}</span></div></div>`).join('');
-    $('tabs1').innerHTML = LENSES.map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
+    $('waysLabel').textContent = isPlanet(t) ? 'Eight Ways to Explore' : 'Six Ways to Explore';
+    $('tabs1').innerHTML = topicLenses(t).map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
     $('tabs2').innerHTML = TURN.map(l => `<button class="tab" data-tab="${l.id}">${l.icon} ${esc(l.label)}</button>`).join('');
     document.querySelectorAll('#tabs1 .tab, #tabs2 .tab').forEach(b => b.onclick = () => openTab(b.dataset.tab));
     $('panel').innerHTML = `<p class="hook" style="margin:0">Pick one of the six ways to explore above, or jump to Your Turn.</p>`;
@@ -922,7 +928,7 @@
       if (state.topic !== t || state.tab !== id) return;
       if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
       state.cache[ck] = d;
-      const R = { hidden: rHidden, why: rWhy, journey: rJourney, whatif: rWhatIf, then: rThen, try: rTry }[id];
+      const R = { hidden: rHidden, why: rWhy, journey: rJourney, whatif: rWhatIf, then: rThen, try: rTry, concern: rConcern, working: rWorking }[id];
       const out = R(d);
       p.innerHTML = `<h3>${esc(d.title || LENSES[idx].label)}</h3><p class="hook">${rich(d.intro)}</p>${speakerHTML(ex)}${out.html}${termsHTML(d.terms)}`;
       state.lastText = out.speech;
@@ -1009,6 +1015,22 @@
     return {
       html: acts.map(a => `<div class="act"><h4>🧪 ${esc(a.name)}</h4><div class="ex"><b>You need:</b> ${esc(a.need)}</div><ol>${arr(a.steps).map(s => `<li>${rich(s)}</li>`).join('')}</ol><p style="margin:0"><b>What you'll notice:</b> ${rich(a.see)}</p></div>`).join('') + (d.safety ? `<div class="dyk"><b>Safety first:</b> ${rich(d.safety)}</div>` : ''),
       speech: acts.map(a => plain(a.name) + '. You need ' + plain(a.need) + '. ' + arr(a.steps).map(plain).join(' ') + ' ' + plain(a.see)).join(' ') + ' ' + plain(d.safety)
+    };
+  }
+
+  function rConcern(d) {
+    const ev = arr(d.evidence);
+    const dia = ev.length ? `<div class="diagram"><p class="dt">Diagram: what scientists measure</p><div class="flow">${ev.map((e, i) => `<div class="fstep" style="background:#fff"><span class="num">${i + 1}</span><strong>${esc(e.what)}</strong>${rich(e.how)}</div>`).join('')}</div></div>` : '';
+    return {
+      html: dia.replace(/class="fstep"/g, 'class="fstep noarrow"') + paras(d.paragraphs) + (d.studying ? `<div class="dyk"><b>Still being studied:</b> ${rich(d.studying)}</div>` : ''),
+      speech: plain(d.intro) + ' ' + ev.map(e => plain(e.what) + '. ' + plain(e.how)).join(' ') + ' ' + arr(d.paragraphs).map(plain).join(' ') + (d.studying ? ' Still being studied: ' + plain(d.studying) : '')
+    };
+  }
+  function rWorking(d) {
+    const so = arr(d.solutions), home = arr(d.athome);
+    return {
+      html: so.map(x => `<div class="act"><h4>🌱 ${esc(x.name)}</h4><div class="ex"><b>Where:</b> ${esc(x.where)}</div><p style="margin:0">${rich(x.what)}</p></div>`).join('') + (home.length ? `<div class="dyk"><b>Things you can do at home:</b><ul style="margin:6px 0 0;padding-left:20px">${home.map(h => `<li>${rich(h)}</li>`).join('')}</ul></div>` : ''),
+      speech: plain(d.intro) + ' ' + so.map(x => plain(x.name) + ', in ' + plain(x.where) + '. ' + plain(x.what)).join(' ') + (home.length ? ' Things you can do at home: ' + home.map(plain).join(' ') : '')
     };
   }
 
