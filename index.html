@@ -311,7 +311,7 @@
       <div id="zones"></div>
       <div class="own">
         <strong>✏️ Other: explore anything around you</strong>
-        <p class="ex">Examples: smoke detectors, septic tanks, ceiling fans, snow on the roof, earthworms after rain</p>
+        <p class="ex" id="ownTopicEx">Examples: smoke detectors, septic tanks, ceiling fans, snow on the roof, earthworms after rain</p>
         <div class="row">
           <input id="ownTopic" type="text" aria-label="Your own topic" maxlength="60">
           <button class="cbtn" id="ownTopicGo">Explore It</button>
@@ -320,11 +320,11 @@
     </div>
 
     <div id="placeView" class="hidden">
-      <div class="intro" style="margin-top:8px"><h2>Pick a place</h2><div>Every room has its own hidden science. Pick one and the panel will reveal ten things you've probably wondered about.</div></div>
+      <div class="intro" style="margin-top:8px"><h2 id="placeHead">Pick a place</h2><div id="placeSub">Every room has its own hidden science. Pick one and the panel will reveal ten things you've probably wondered about.</div></div>
       <div class="places" id="places"></div>
       <div class="own">
         <strong>✏️ Other: type any place</strong>
-        <p class="ex">Examples: laundry room, home office, school classroom, campsite, front yard</p>
+        <p class="ex" id="ownPlaceEx">Examples: laundry room, home office, school classroom, campsite, front yard</p>
         <div class="row">
           <input id="ownPlace" type="text" aria-label="Your own place" maxlength="50">
           <button class="cbtn" id="ownPlaceGo">Explore This Place</button>
@@ -336,7 +336,7 @@
       <h3>❓ Why Does That Happen?</h3>
       <p class="ex" style="margin-top:0">Tap a question, or ask your own. The right expert will answer.</p>
       <div class="chips" id="starterChips"></div>
-      <div id="quickAsk"></div>
+      <p class="ex" id="qEx" style="margin:6px 0 0"></p><div id="quickAsk"></div>
     </div>
   </section>
 
@@ -443,6 +443,32 @@
     { id: 'apartment', icon: '🏢', name: 'Apartment Building' }, { id: 'office', icon: '💻', name: 'Home Office' }
   ];
 
+  const PLANET_PLACES = [
+    { id: 'rainforest', icon: '🌳', name: 'Rainforest' }, { id: 'reef', icon: '🐠', name: 'Coral Reef' },
+    { id: 'glacier', icon: '🧊', name: 'Glacier' }, { id: 'arctic', icon: '🐻‍❄️', name: 'The Arctic' },
+    { id: 'coast', icon: '🏖️', name: 'Coastline' }, { id: 'ocean', icon: '🌊', name: 'Open Ocean' },
+    { id: 'wetland', icon: '🦆', name: 'Wetland' }, { id: 'prairie', icon: '🌾', name: 'Grassland' },
+    { id: 'desert', icon: '🏜️', name: 'Desert' }, { id: 'mountain', icon: '⛰️', name: 'Mountains' },
+    { id: 'farm', icon: '🚜', name: 'Farm' }, { id: 'city', icon: '🏙️', name: 'Big City' }
+  ];
+  const DOOR = {
+    home: {
+      zones: ['inside', 'hidden', 'outside', 'community'], places: PLACES,
+      placeHead: 'Pick a place', placeSub: "Every room has its own hidden science. Pick one and the panel will reveal ten things you've probably wondered about.",
+      placeEx: 'Examples: laundry room, home office, school classroom, campsite, front yard',
+      topicEx: 'Examples: smoke detectors, septic tanks, ceiling fans, snow on the roof, earthworms after rain',
+      askEx: 'Example: Why does my basement smell different from the rest of the house?',
+      starters: ['Why do houses creak and pop at night?', 'Why is upstairs usually warmer than downstairs?', "Why does grass get wet overnight when it hasn't rained?", 'How can birds sit on power lines without getting shocked?', 'Why does rain have a smell?', 'Why does Wi-Fi work better in some rooms?', 'Why are manhole covers round?', 'Why does the back of the refrigerator feel warm?']
+    },
+    planet: {
+      zones: ['planet', 'living'], places: PLANET_PLACES,
+      placeHead: 'Pick a place on our planet', placeSub: 'Every part of the planet works in its own amazing way. Pick one and the panel will reveal ten things about how it works, why it matters and what is changing.',
+      placeEx: 'Examples: a volcano, a cave, the Great Lakes, a national park, a mangrove forest',
+      topicEx: 'Examples: hurricanes, wildfires, bees, solar power, plastic straws',
+      askEx: 'Example: How do scientists measure the temperature of the whole planet?',
+      starters: ['Why is the ocean salty?', 'Why does glacier ice look blue?', "What's the difference between weather and climate?", 'How does burning coal, oil and gas warm the planet?', 'How do trees help clean the air?', 'Why do coral reefs turn white?', 'Why does the sky look hazy on some summer days?', 'Where does the water in a river come from?']
+    }
+  };
   const LENSES = [
     { id: 'hidden', icon: '🔍', label: "See What's Hidden" },
     { id: 'why', icon: '❓', label: 'Why Does That Happen?' },
@@ -482,7 +508,7 @@
   ];
 
   const $ = id => document.getElementById(id);
-  const state = { topic: null, tab: null, cache: {}, chat: [], qchat: [], pchat: [], place: null, lastText: '', lastVoice: 'bill', audio: { queue: [], el: null, paused: false, chunks: [], voice: 'bill' } };
+  const state = { door: 'home', topic: null, tab: null, cache: {}, chat: [], qchat: [], pchat: [], place: null, lastText: '', lastVoice: 'bill', audio: { queue: [], el: null, paused: false, chunks: [], voice: 'bill' } };
 
   // ---------- helpers ----------
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -742,37 +768,46 @@
       $('planetScene').classList.toggle('hidden', d !== 'planet');
       $('dHome').classList.toggle('on', d === 'home');
       $('dPlanet').classList.toggle('on', d === 'planet');
+      state.door = d;
+      renderDoorContent();
     };
     $('dHome').onclick = () => setDoor('home');
     $('dPlanet').onclick = () => setDoor('planet');
   }
 
   // ---------- start screen ----------
-  function buildStart() {
-    $('zones').innerHTML = ZONES.map(z => {
+  function renderDoorContent() {
+    const D = DOOR[state.door];
+    $('zones').innerHTML = ZONES.filter(z => D.zones.includes(z.id)).map(z => {
       const ex = z.experts.map(e => EXPERTS[e].av + ' ' + EXPERTS[e].name).join(' and ');
       return `<div class="zone"><h3>${z.icon} ${esc(z.name)}</h3><p class="zp">${esc(z.blurb)} · Your experts: ${esc(ex)}</p>
         <div class="cards">${TOPICS.filter(t => t.z === z.id).map(t => `<button class="card" data-id="${t.id}"><span class="ic">${t.icon}</span><strong>${esc(t.name)}</strong><span>${esc(t.blurb)}</span></button>`).join('')}</div></div>`;
-    }).join('');
+    }).join('') + `<p class="ex" style="text-align:center">Looking for ${state.door === 'home' ? 'climate, oceans and forests' : 'topics inside and around the home'}? Pick the ${state.door === 'home' ? '🌎 Around Our Planet' : '🏠 Around Your Home'} door at the top.</p>`;
     $('zones').querySelectorAll('.card').forEach(c => c.onclick = () => openTopic(c.dataset.id));
-    $('places').innerHTML = PLACES.map(p => `<button class="place" data-id="${p.id}"><span class="ic">${p.icon}</span><strong>${esc(p.name)}</strong></button>`).join('');
-    $('places').querySelectorAll('.place').forEach(b => b.onclick = () => openPlace(PLACES.find(p => p.id === b.dataset.id)));
+    $('places').innerHTML = D.places.map(p => `<button class="place" data-id="${p.id}"><span class="ic">${p.icon}</span><strong>${esc(p.name)}</strong></button>`).join('');
+    $('places').querySelectorAll('.place').forEach(b => b.onclick = () => openPlace(Object.assign({ kind: state.door }, D.places.find(p => p.id === b.dataset.id))));
+    $('placeHead').textContent = D.placeHead; $('placeSub').textContent = D.placeSub;
+    $('ownPlaceEx').textContent = D.placeEx; $('ownTopicEx').textContent = D.topicEx;
+    $('qEx').textContent = D.askEx;
+    $('starterChips').innerHTML = D.starters.map(q => `<button class="chip">${esc(q)}</button>`).join('');
+    $('starterChips').querySelectorAll('.chip').forEach(c => c.onclick = () => openQuickAsk(c.textContent));
+  }
+  function buildStart() {
+    renderDoorContent();
     $('ownTopicGo').onclick = () => {
       const v = $('ownTopic').value.trim(); if (!v) { toast('Type something to explore first'); return; }
-      openTopic({ id: 'custom-' + v.toLowerCase().replace(/[^a-z0-9]+/g, '-'), z: 'inside', icon: '✨', name: v, blurb: 'A topic you picked', hint: '', photo: v, scene: '', custom: true, experts: ['envsci', 'engineer'] });
+      openTopic({ id: 'custom-' + v.toLowerCase().replace(/[^a-z0-9]+/g, '-'), z: state.door === 'planet' ? 'planet' : 'inside', icon: '✨', name: v, blurb: 'A topic you picked', hint: '', photo: v, scene: '', custom: true, experts: state.door === 'planet' ? ['climate', 'envsci'] : ['envsci', 'engineer'] });
     };
     $('ownTopic').onkeydown = e => { if (e.key === 'Enter') $('ownTopicGo').click(); };
     $('ownPlaceGo').onclick = () => {
       const v = $('ownPlace').value.trim(); if (!v) { toast('Type a place first'); return; }
-      openPlace({ id: 'custom', icon: '✨', name: v, custom: true });
+      openPlace({ id: 'custom', icon: '✨', name: v, custom: true, kind: state.door });
     };
     $('ownPlace').onkeydown = e => { if (e.key === 'Enter') $('ownPlaceGo').click(); };
     $('mSubject').onclick = () => setMode('subject');
     $('mPlace').onclick = () => setMode('place');
     $('hearWelcome').onclick = () => speak($('welcomeText').textContent, HOST.voice);
-    $('starterChips').innerHTML = STARTERS.map(q => `<button class="chip">${esc(q)}</button>`).join('');
-    $('starterChips').querySelectorAll('.chip').forEach(c => c.onclick = () => openQuickAsk(c.textContent));
-    $('quickAsk').innerHTML = textBox('qBox', 'Your question', 'Example: Why does my basement smell different from the rest of the house?') +
+    $('quickAsk').innerHTML = textBox('qBox', 'Your question', '') +
       `<div class="listen"><button class="cbtn" id="qSend">Ask the Experts</button><button class="sbtn mic" id="qMic">🎤 Talk</button></div>`;
     wireTextBox('qBox');
     $('qSend').onclick = () => { const v = $('qBox').value.trim(); if (!v) { toast('Type or say a question first'); return; } stopMic(); $('qBox').value = ''; openQuickAsk(v); };
@@ -1089,17 +1124,19 @@
     $('pIcon').textContent = pl.icon; $('pName').textContent = pl.name; $('pIntro').textContent = '';
     show('placeScreen');
     const p = $('placePanel');
-    p.innerHTML = waiting(`The panel is walking into the ${pl.name.toLowerCase()}...`);
+    const pn = /^the /i.test(pl.name) ? pl.name : 'the ' + pl.name;
+    const planetPl = pl.kind === 'planet';
+    p.innerHTML = waiting(planetPl ? `The panel is heading out to ${pn}...` : `The panel is walking into ${pn.toLowerCase()}...`);
     try {
-      const d = await api({ mode: 'place', place: pl.name, custom: !!pl.custom, topics: TOPICS.map(t => t.id + ' (' + t.name + ')').join(', ') });
+      const d = await api({ mode: 'place', place: pl.name, kind: pl.kind || 'home', custom: !!pl.custom, topics: TOPICS.map(t => t.id + ' (' + t.name + ')').join(', ') });
       if (state.place !== pl) return;
       if (d.unknown) { p.innerHTML = `<div class="err">${esc(d.message)}</div>`; return; }
       $('pIntro').textContent = plain(d.intro);
       const items = arr(d.items);
       p.innerHTML = `<div class="host" style="margin-top:0"><div class="av">🧑‍🏫</div><div style="flex:1"><div class="who"><b>Mr. Paul</b> says</div><p>${rich(d.intro)}</p><button class="sbtn" id="pHear">🔊 Hear Mr. Paul</button></div></div>
-        <h3>10 Things to Know About the ${esc(pl.name)}</h3>
+        <h3>10 Things to Know About ${esc(pn.replace(/^the /, 'the '))}</h3>
         ${items.map((it, i) => { const ex = EXPERTS[it.expert] || EXPERTS.envsci; const tp = T(it.topic); return `<div class="qa"><div class="q">${i + 1}. ${esc(it.q)}</div><p>${rich(it.a)}</p><div class="meta"><span style="font-size:20px">${ex.av}</span><span>${esc(ex.name)}, ${esc(ex.title)}</span><button class="sbtn" data-say="${i}">🔊 Hear ${esc(ex.name)}</button>${tp ? `<button class="sbtn" data-topic="${tp.id}">${tp.icon} Explore: ${esc(tp.name)}</button>` : ''}</div></div>`; }).join('')}
-        <h3 style="margin-top:18px">💬 Ask About the ${esc(pl.name)}</h3>` + chatBlock('pl', 'Example: Why does this room always feel colder than the rest of the house?');
+        <h3 style="margin-top:18px">💬 Ask About ${esc(pn)}</h3>` + chatBlock('pl', planetPl ? 'Example: What lives here, and how is this place changing?' : 'Example: Why does this room always feel colder than the rest of the house?');
       $('pHear').onclick = () => speak(plain(d.intro), HOST.voice);
       p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const it = items[+b.dataset.say]; const ex = EXPERTS[it.expert] || EXPERTS.envsci; speak(plain(it.q) + ' ' + plain(it.a), ex.voice); });
       p.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => openTopic(b.dataset.topic));
