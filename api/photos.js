@@ -27,7 +27,7 @@ async function aiPick(item, shelf, cands) {
 Here are photo files from Wikimedia Commons:
 ${list}
 
-Pick the ONE file that clearly shows this exact item, or a clear, typical example of that kind of thing or place. Reject anything that is a different object , a portrait of a person, a logo or diagram with heavy text, or only loosely related.
+Pick the ONE file that is the best teaching photo: it clearly shows this thing or place as most people would picture it, is well lit and well composed, and is not dominated by signs, writing or clutter. A typical example from the United States or a widely recognizable scene is best. Reject anything that is a different object , a portrait of a person, a logo or diagram with heavy text, or only loosely related.
 Reply with only the number of the best file, or -1 if none clearly fits. When in doubt, reply -1.`;
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
@@ -54,7 +54,7 @@ module.exports = async (req, res) => {
   if (!q) return res.status(400).json({ error: 'No search' });
   if (BLOCK.test(q + ' ' + item) || (THOMAS.test(q + ' ' + item) && TRAINISH.test(q + ' ' + item))) return res.status(200).json({ found: false, blocked: true });
 
-  const key = 'yle:photo:v1:' + (trusted ? 't:' : '') + (q + '|' + item).toLowerCase();
+  const key = 'yle:photo:v2:' + (trusted ? 't:' : '') + (q + '|' + item).toLowerCase();
   const saved = debug ? null : await kvGet(key);
   if (saved) return res.status(200).json(saved);
 
