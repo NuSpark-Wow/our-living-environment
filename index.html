@@ -859,12 +859,11 @@
         rp.innerHTML = `<div><div class="big">${t.icon}</div><div>No free real photo found here.<br>Try Find More Photos below.</div></div>`;
       }
     });
-    ai.innerHTML = `<div><div class="big">🖼️</div><button class="cbtn cop" id="aiGo">See a Realistic AI Image</button><div style="font-size:13px;margin-top:6px">Takes about 20 to 40 seconds</div></div>`;
-    $('aiGo').onclick = () => drawAI(t, false);
+    drawAI(t, false);
   }
   async function drawAI(t, fresh) {
     const ai = $('aiImage');
-    ai.innerHTML = `<div><div class="hourglass">⏳</div><div>Creating a realistic picture...</div></div>`;
+    ai.innerHTML = `<div><div class="hourglass">⏳</div><div>Creating a realistic picture...</div><div style="font-size:13px;margin-top:4px">The first time takes about 20 to 40 seconds</div></div>`;
     const prompt = t.scene || ('A realistic, everyday scene showing ' + t.name + ' in or around an ordinary home');
     const key = 'topic-' + t.id;
     try {
