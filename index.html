@@ -78,6 +78,14 @@
   svg.dim .sys:not(.lit){opacity:.3}
   .sys.lit{filter:drop-shadow(0 0 6px #b8692e)}
   @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+  .doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+  @media (max-width:640px){.doors{grid-template-columns:1fr}}
+  .door{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px 12px;color:var(--ink);transition:.15s}
+  .door:hover{border-color:var(--leaf)}
+  .door.on{border-color:var(--copper);background:linear-gradient(135deg,#fffef9,#fdf3ea);box-shadow:0 6px 16px rgba(184,105,46,.18)}
+  .door .dic{font-size:40px;line-height:1}
+  .door strong{font-family:Georgia,serif;color:var(--forest);font-size:21px}
+  .door span{font-size:14px;color:var(--muted);line-height:1.4}
   .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   @media (max-width:760px){.legend{grid-template-columns:repeat(2,1fr)}}
   .legend button{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;color:var(--ink)}
@@ -270,16 +278,28 @@
       <div class="av">🧑‍🏫</div>
       <div style="flex:1">
         <div class="who"><b>Mr. Paul</b>, your host</div>
-        <p id="welcomeText">Everyone lives somewhere, and every home is full of hidden science. Tap a spot on the Invisible House, explore by subject, or pick a room. Six experts are standing by to show you what's behind the walls, under your feet, and all around you. You'll never look at your everyday surroundings the same way again.</p>
+        <p id="welcomeText">Everyone lives somewhere, and every home is full of hidden science. Pick a door, Around Your Home or Around Our Planet, then tap a numbered spot. You can also explore by subject or pick a room. Six experts are standing by to show you what's behind the walls, under your feet, and all around you. You'll never look at your everyday surroundings the same way again.</p>
         <button class="sbtn" id="hearWelcome">🔊 Hear Mr. Paul</button>
       </div>
     </div>
 
-    <div class="house">
+    <div class="doors">
+      <button class="door on" id="dHome"><span class="dic">🏠</span><strong>Around Your Home</strong><span>The Invisible House: what's behind the walls, under the floors and out by the street</span></button>
+      <button class="door" id="dPlanet"><span class="dic">🌎</span><strong>Around Our Planet</strong><span>The Living Planet: climate, ice, oceans, forests and how the way we live adds up</span></button>
+    </div>
+
+    <div class="house" id="homeScene">
       <h2>🏠 The Invisible House</h2>
       <p class="sub">Tap a numbered spot to see what's hidden and open that topic</p>
       <div id="houseSvg"></div>
       <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="house hidden" id="planetScene">
+      <h2>🌎 The Living Planet</h2>
+      <p class="sub">Tap a numbered spot to see how the big systems work and how everyday life connects to them</p>
+      <div id="planetSvg"></div>
+      <div class="legend" id="legend2"></div>
     </div>
 
     <div class="modes">
@@ -406,7 +426,7 @@
     { z: 'planet', id: 'oceans', icon: '🐠', name: 'Oceans in Trouble', blurb: 'Coral reefs, ocean acidity, overfishing and plastic', hint: 'how oceans absorb carbon dioxide and heat, ocean acidification, coral bleaching, overfishing, plastic and microplastics, marine protected areas, what is working', photo: 'Coral reef', scene: 'A colorful coral reef with schools of tropical fish in clear blue water, a few pale coral branches to one side' },
     { z: 'planet', id: 'forests', icon: '🌳', name: 'Forests & Wildlife', blurb: 'Rainforests, habitats and why biodiversity matters', hint: 'forests as carbon stores, deforestation and its causes, habitat loss, biodiversity, endangered species, protected areas and the 30 by 30 goal, reforestation', photo: 'Amazon rainforest', scene: 'An aerial view of a lush green rainforest canopy with a brown river winding through it and mist rising' },
 
-    { z: 'living', id: 'airpollution', icon: '🏭', name: 'Air Pollution', blurb: 'Smog, tiny particles, the Air Quality Index and cleaner air', hint: 'sources of outdoor air pollution, smog, fine particles (PM2.5), ozone, the Air Quality Index, wildfire smoke, how air has gotten cleaner in many places, what helps', photo: 'Smog over city', scene: 'A city skyline under a hazy, smoggy sky at sunset, with traffic on a highway below' },
+    { z: 'living', id: 'airpollution', icon: '🏭', name: 'Air Pollution', blurb: 'Smog, tiny particles, the Air Quality Index and cleaner air', hint: 'sources of outdoor air pollution including burning fossil fuels (coal, oil and natural gas) in power plants, vehicles and factories, smog, fine particles (PM2.5), ozone, the Air Quality Index, wildfire smoke, how air has gotten cleaner in many places, what helps', photo: 'Smog over city', scene: 'A city skyline under a hazy, smoggy sky at sunset, with traffic on a highway below' },
     { z: 'living', id: 'farming', icon: '🌾', name: 'Soil & Farming', blurb: 'Healthy soil, erosion, cover crops and how food is grown', hint: 'soil health and organic matter, topsoil erosion, the Dust Bowl, fertilizer and runoff, cover crops, no-till farming, contour farming and terraces, farm water use', photo: 'Contour farming', scene: 'Rolling farm fields with curving contour rows and green cover crops under a big blue sky' },
     { z: 'living', id: 'foodwater', icon: '🥕', name: 'Food & Water', blurb: 'Food waste, fresh water and where both come from', hint: 'how much food is wasted and where, food waste and greenhouse gases, composting, fresh water on Earth (only about 3 percent), aquifers, water scarcity, saving water at home', photo: 'Reservoir dam', scene: 'A bright kitchen counter with fresh vegetables, a small compost bin and a glass of water by the window' },
     { z: 'living', id: 'stuff', icon: '👕', name: 'What We Buy & Use', blurb: 'Fast fashion, battery minerals, electronics and data centers', hint: 'fast fashion and textile waste, microfibers, mining for battery minerals like cobalt and lithium, e-waste, the energy and water used by data centers and AI, repair and reuse', photo: 'Textile recycling', scene: 'Neatly sorted piles of used clothing in a bright textile recycling warehouse' }
@@ -597,32 +617,134 @@
   <text x="1000" y="596" text-anchor="end" font-size="11" fill="#fff" font-family="Arial">Groundwater</text>
 </svg>`;
   }
-  function buildHouse() {
-    const box = $('houseSvg');
-    box.innerHTML = houseSVG();
+  const PLANET_SPOTS = [
+    { n: 1, topic: 'climate', label: 'Greenhouse gases in the sky', x: 500, y: 70, sys: 'pClimate' },
+    { n: 2, topic: 'ice', label: 'Glaciers and rising seas', x: 118, y: 205, sys: 'pIce' },
+    { n: 3, topic: 'oceans', label: 'The ocean and coral reef', x: 160, y: 520, sys: 'pOcean' },
+    { n: 4, topic: 'forests', label: 'The rainforest', x: 430, y: 290, sys: 'pForest' },
+    { n: 5, topic: 'airpollution', label: 'Power plants and city haze', x: 640, y: 190, sys: 'pAir' },
+    { n: 6, topic: 'farming', label: 'Farm fields and soil', x: 520, y: 480, sys: 'pFarm' },
+    { n: 7, topic: 'foodwater', label: 'Rivers, reservoirs and food', x: 842, y: 470, sys: 'pWater' },
+    { n: 8, topic: 'stuff', label: 'Factories, stores and data centers', x: 905, y: 245, sys: 'pStuff' }
+  ];
+  function planetSVG() {
+    return `<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drawing of Earth's landscape: sky, glacier, ocean, forest, power plant, farms, river and town">
+  <defs>
+    <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#eaf5ea"/></linearGradient>
+    <linearGradient id="pSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#1d5a8a"/></linearGradient>
+    <marker id="pArr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#e8a33a"/></marker>
+    <marker id="pArrR" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d9534f"/></marker>
+  </defs>
+  <rect width="1000" height="340" fill="url(#pSky)"/>
+  <circle cx="70" cy="62" r="36" fill="#f6d36b"/>
+  <!-- atmosphere blanket + greenhouse effect -->
+  <g id="pClimate" class="sys">
+    <path d="M0 48 Q250 20 500 48 T1000 48 L1000 96 Q750 70 500 96 T0 96 Z" fill="#f2c27b" opacity=".35"/>
+    <g fill="#8a8f94"><circle cx="300" cy="66" r="6"/><circle cx="288" cy="66" r="4.5" fill="#c0392b"/><circle cx="312" cy="66" r="4.5" fill="#c0392b"/></g>
+    <g fill="#8a8f94"><circle cx="720" cy="62" r="6"/><circle cx="708" cy="62" r="4.5" fill="#c0392b"/><circle cx="732" cy="62" r="4.5" fill="#c0392b"/></g>
+    <g fill="#8a8f94"><circle cx="880" cy="76" r="6"/><circle cx="868" cy="76" r="4.5" fill="#c0392b"/><circle cx="892" cy="76" r="4.5" fill="#c0392b"/></g>
+    <line x1="100" y1="90" x2="250" y2="250" stroke="#e8a33a" stroke-width="3" marker-end="url(#pArr)"/>
+    <path d="M330 260 L380 110 L420 230" fill="none" stroke="#d9534f" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#pArrR)"/>
+  </g>
+  <!-- mountains + glacier -->
+  <polygon points="0,340 120,140 210,260 250,200 330,340" fill="#8c7b6b"/>
+  <g id="pIce" class="sys">
+    <polygon points="120,140 150,190 135,200 160,260 120,330 90,330 105,250 92,190" fill="#eef6fb" stroke="#bcd7e8" stroke-width="2"/>
+    <polygon points="250,200 270,232 240,236" fill="#eef6fb"/>
+    <path d="M60 352 h40 l-6 10 h-30z" fill="#eef6fb" stroke="#bcd7e8"/>
+    <path d="M0 344 Q80 336 160 344 T330 344" fill="none" stroke="#9fd0ee" stroke-width="3" stroke-dasharray="6 6"/>
+  </g>
+  <!-- sea + reef -->
+  <rect x="0" y="340" width="330" height="260" fill="url(#pSea)"/>
+  <path d="M330 340 Q345 470 330 600 L370 600 Q360 470 372 340 Z" fill="#e2cf9c"/>
+  <g id="pOcean" class="sys">
+    <g fill="#f08a6c"><circle cx="110" cy="575" r="16"/><circle cx="135" cy="566" r="12"/></g>
+    <g fill="#f5c04a"><circle cx="190" cy="572" r="14"/></g>
+    <g fill="#e8e1d6"><circle cx="225" cy="578" r="12"/><circle cx="242" cy="570" r="8"/></g>
+    <path d="M70 600 q6 -40 0 -60 M78 600 q10 -36 14 -54" stroke="#4f9e6a" stroke-width="5" fill="none"/>
+    <g transform="translate(160 480)"><ellipse rx="14" ry="7" fill="#f5c04a"/><path d="M12 0 l10 -7 v14z" fill="#f5c04a"/><circle cx="-7" cy="-2" r="1.6" fill="#222"/></g>
+    <g transform="translate(250 520)"><ellipse rx="11" ry="6" fill="#ff8c5a"/><path d="M10 0 l8 -6 v12z" fill="#ff8c5a"/></g>
+    <path d="M40 420 h14 v6 h-14z" fill="#fff" opacity=".9"/><circle cx="58" cy="430" r="2" fill="#fff"/>
+  </g>
+  <!-- land -->
+  <rect x="370" y="340" width="630" height="260" fill="#9cc77a"/>
+  <rect x="330" y="330" width="670" height="14" fill="#6aa84f"/>
+  <!-- rainforest -->
+  <g id="pForest" class="sys">
+    <g fill="#2f6b3a"><circle cx="370" cy="300" r="34"/><circle cx="410" cy="282" r="38"/><circle cx="455" cy="296" r="34"/><circle cx="495" cy="285" r="30"/></g>
+    <g fill="#3f8f4f"><circle cx="390" cy="320" r="26"/><circle cx="440" cy="318" r="28"/><circle cx="485" cy="318" r="24"/></g>
+    <g fill="#6b4a2b"><rect x="404" y="330" width="8" height="12"/><rect x="452" y="330" width="8" height="12"/></g>
+  </g>
+  <!-- power plant + city haze -->
+  <g id="pAir" class="sys">
+    <ellipse cx="660" cy="150" rx="110" ry="40" fill="#9aa0a6" opacity=".45"/>
+    <circle cx="600" cy="170" r="22" fill="#b0b5ba"/><circle cx="615" cy="148" r="26" fill="#c3c7cb"/><circle cx="655" cy="168" r="20" fill="#b0b5ba"/>
+    <rect x="590" y="200" width="18" height="130" fill="#7a7f85"/><rect x="630" y="215" width="18" height="115" fill="#7a7f85"/>
+    <rect x="565" y="285" width="105" height="47" fill="#8a6f5a"/>
+    <g fill="#5f6a75"><rect x="690" y="250" width="26" height="82"/><rect x="720" y="230" width="22" height="102"/><rect x="746" y="265" width="24" height="67"/></g>
+    <g fill="#f6e39b"><rect x="696" y="262" width="5" height="5"/><rect x="706" y="280" width="5" height="5"/><rect x="726" y="246" width="5" height="5"/><rect x="752" y="282" width="5" height="5"/></g>
+  </g>
+  <!-- river + reservoir -->
+  <g id="pWater" class="sys">
+    <path d="M378 352 C 410 380, 430 370, 470 400 S 600 410, 700 440 S 780 470, 820 470" fill="none" stroke="#4a9ad4" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="860" cy="480" rx="62" ry="30" fill="#4a9ad4"/>
+    <rect x="915" y="462" width="12" height="40" fill="#9aa0a6"/>
+    <g transform="translate(930 550)"><rect x="-26" y="-14" width="52" height="28" rx="4" fill="#fff" stroke="#b8692e" stroke-width="2"/><circle cx="-12" cy="0" r="6" fill="#e85a3a"/><circle cx="2" cy="0" r="6" fill="#f2b23a"/><path d="M14 -6 l6 12 h-12z" fill="#4f9e4a"/></g>
+  </g>
+  <!-- farm fields -->
+  <g id="pFarm" class="sys">
+    <polygon points="400,440 640,430 690,560 380,575" fill="#c9a96a"/>
+    <g stroke="#7a9a3a" stroke-width="5"><line x1="410" y1="455" x2="645" y2="445"/><line x1="405" y1="475" x2="652" y2="465"/><line x1="400" y1="495" x2="660" y2="487"/><line x1="395" y1="517" x2="668" y2="509"/><line x1="390" y1="539" x2="676" y2="531"/><line x1="386" y1="560" x2="684" y2="553"/></g>
+    <g transform="translate(700 520)"><rect x="-6" y="-26" width="34" height="26" fill="#b23b2e"/><polygon points="-10,-26 11,-42 32,-26" fill="#8a2a20"/><rect x="6" y="-14" width="10" height="14" fill="#fff"/></g>
+  </g>
+  <!-- factory, store, data center -->
+  <g id="pStuff" class="sys">
+    <path d="M800 332 V290 l25 -16 v16 l25 -16 v16 l25 -16 v58 Z" fill="#a08670"/>
+    <rect x="880" y="285" width="50" height="47" fill="#f4e6cf" stroke="#7a6a55" stroke-width="2"/><path d="M876 285 h58 l-6 -12 h-46z" fill="#3f8f4f"/><rect x="896" y="306" width="18" height="26" fill="#cfe9f5"/>
+    <rect x="940" y="270" width="54" height="62" fill="#33424f"/>
+    <g fill="#5ad16b"><circle cx="950" cy="282" r="2.5"/><circle cx="950" cy="294" r="2.5"/><circle cx="950" cy="306" r="2.5"/><circle cx="950" cy="318" r="2.5"/></g>
+    <g fill="#6fb3d9"><rect x="958" y="279" width="28" height="5"/><rect x="958" y="291" width="28" height="5"/><rect x="958" y="303" width="28" height="5"/><rect x="958" y="315" width="28" height="5"/></g>
+  </g>
+</svg>`;
+  }
+  function buildScene(boxId, legendId, svgStr, spots) {
+    const box = $(boxId);
+    box.innerHTML = svgStr;
     const svg = box.querySelector('svg');
-    HOTSPOTS.forEach(h => {
+    const lit = (h, on) => {
+      const s2 = document.getElementById(h.sys); if (s2) s2.classList.toggle('lit', on);
+      svg.classList.toggle('dim', on);
+      const b = $(legendId).querySelector(`[data-n="${h.n}"]`); if (b) b.classList.toggle('lit', on);
+    };
+    spots.forEach(h => {
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', 'hs'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
       g.setAttribute('aria-label', h.n + '. ' + h.label);
       g.innerHTML = `<title>${h.n}. ${h.label}</title><circle class="ring" cx="${h.x}" cy="${h.y}" r="16"/><circle class="dot" cx="${h.x}" cy="${h.y}" r="16"/><text x="${h.x}" y="${h.y + 5.5}" text-anchor="middle">${h.n}</text>`;
-      g.onmouseenter = () => light(h, true); g.onmouseleave = () => light(h, false);
-      g.onfocus = () => light(h, true); g.onblur = () => light(h, false);
+      g.onmouseenter = () => lit(h, true); g.onmouseleave = () => lit(h, false);
+      g.onfocus = () => lit(h, true); g.onblur = () => lit(h, false);
       g.onclick = () => openTopic(h.topic);
       g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTopic(h.topic); } };
       svg.appendChild(g);
     });
-    $('legend').innerHTML = HOTSPOTS.map(h => `<button data-n="${h.n}"><span class="n">${h.n}</span><span>${esc(h.label)}<br><small style="color:var(--muted)">${esc(T(h.topic).name)}</small></span></button>`).join('');
-    $('legend').querySelectorAll('button').forEach(b => {
-      const h = HOTSPOTS.find(x => x.n === +b.dataset.n);
-      b.onmouseenter = () => light(h, true); b.onmouseleave = () => light(h, false);
+    $(legendId).innerHTML = spots.map(h => `<button data-n="${h.n}"><span class="n">${h.n}</span><span>${esc(h.label)}<br><small style="color:var(--muted)">${esc(T(h.topic).name)}</small></span></button>`).join('');
+    $(legendId).querySelectorAll('button').forEach(b => {
+      const h = spots.find(x => x.n === +b.dataset.n);
+      b.onmouseenter = () => lit(h, true); b.onmouseleave = () => lit(h, false);
       b.onclick = () => openTopic(h.topic);
     });
   }
-  function light(h, on) {
-    const s = document.getElementById(h.sys); if (s) s.classList.toggle('lit', on);
-    const svg = $('houseSvg').querySelector('svg'); if (svg) svg.classList.toggle('dim', on);
-    const b = $('legend').querySelector(`[data-n="${h.n}"]`); if (b) b.classList.toggle('lit', on);
+  function buildHouse() {
+    buildScene('houseSvg', 'legend', houseSVG(), HOTSPOTS);
+    buildScene('planetSvg', 'legend2', planetSVG(), PLANET_SPOTS);
+    const setDoor = d => {
+      $('homeScene').classList.toggle('hidden', d !== 'home');
+      $('planetScene').classList.toggle('hidden', d !== 'planet');
+      $('dHome').classList.toggle('on', d === 'home');
+      $('dPlanet').classList.toggle('on', d === 'planet');
+    };
+    $('dHome').onclick = () => setDoor('home');
+    $('dPlanet').onclick = () => setDoor('planet');
   }
 
   // ---------- start screen ----------
