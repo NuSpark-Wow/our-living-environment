@@ -568,7 +568,7 @@
     b.querySelectorAll('.tile').forEach(tile => {
       const t = T(tile.dataset.id);
       tile.onclick = () => openTopic(t.id);
-      findPhoto(t.photo, t.name, true).then(d => {
+      findPhoto(t.photo, t.name, false).then(d => {
         if (d && d.found) { tile.querySelector('span').outerHTML = `<img src="${esc(d.src)}" alt="${esc(t.name)}" loading="lazy">`; }
       });
     });
@@ -859,7 +859,7 @@
     const rp = $('realPhoto'), ai = $('aiImage');
     $('media').classList.remove('one'); rp.classList.remove('hidden');
     rp.innerHTML = `<div><div class="big">${t.icon}</div><div>Looking for a real photo...</div></div>`;
-    findPhoto(t.photo || t.name, t.name, !t.custom).then(d => {
+    findPhoto(t.photo || t.name, t.name, false).then(d => {
       if (state.topic !== t) return;
       if (d && d.found) {
         rp.innerHTML = `<img src="${esc(d.src)}" alt="${esc(d.title)}"><span class="lbl">Real Photo</span><span class="credit">${esc(d.title)} · ${esc(d.artist)} · ${esc(d.license)} · <a href="${esc(d.page)}" target="_blank" rel="noopener">source</a></span>`;
