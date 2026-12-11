@@ -54,7 +54,7 @@ JSON: {"title":"short inviting title","intro":"one sentence hook","paragraphs":[
   why: {
     tokens: 2600,
     ask: `Write WHY DOES THAT HAPPEN?: familiar everyday puzzles connected to this topic, each explained.
-JSON: {"title":"short title","intro":"one sentence","puzzles":[{"q":"a question people actually wonder about, ending with ?","a":"a clear 3 to 4 sentence answer"}],${TERMS_FIELD}}
+JSON: {"title":"short title","intro":"one sentence","puzzles":[{"q":"a question people actually wonder about, ending with ?","quick":"the short answer in 1 to 2 plain sentences, about 25 words","a":"the fuller answer in 3 to 5 sentences that adds the how and why"}],${TERMS_FIELD}}
 Exactly 8 puzzles, most surprising first. Mark honestly when the science is still debated.`
   },
   journey: {
@@ -88,7 +88,7 @@ LENSES.concern = {
   tokens: 2800,
   ask: `Write WHY SCIENTISTS ARE CONCERNED: explain, as science and not politics, why scientists see this as a concern.
 Cover: what scientists are measuring and how they know (instruments, satellites, long-term records), what has changed compared with the past, why it matters for nature and for people's everyday lives (food, water, health, homes, costs), and what scientists are still studying or are less certain about. Calm and factual, never alarmist. Round numbers and name the kind of source (for example NASA, NOAA, the UN's climate panel, WWF).
-JSON: {"title":"short title","intro":"one sentence","evidence":[{"what":"short name of a sign scientists measure","how":"one or two sentences on how they measure it and what it shows"}],"paragraphs":["exactly 3 paragraphs, 4 to 5 sentences each, on why it matters"],"studying":"2 to 3 sentences on what scientists are still learning or debating",${TERMS_FIELD}}
+JSON: {"title":"short title","intro":"one sentence","evidence":[{"icon":"one emoji that pictures it (the only emoji allowed)","what":"short name of a sign scientists measure","summary":"2 to 3 plain sentences, about 35 words: what it is and what the measurements show","trend":"down or up or mixed or steady (the overall direction of the problem in recent decades)","trendLabel":"3 to 6 words, for example Improving in many places","how":"3 to 5 sentences with the details: how scientists measure it, which instruments or agencies, and what the long-term records show"}],"paragraphs":["exactly 3 paragraphs, 4 to 5 sentences each, on why it matters"],"studying":"2 to 3 sentences on what scientists are still learning or debating",${TERMS_FIELD}}
 "evidence" has exactly 4 entries.`
 };
 LENSES.working = {
@@ -197,7 +197,7 @@ module.exports = async (req, res) => {
       if (!topic) return res.status(400).json({ error: 'Pick a topic first.' });
       const lens = LENSES[body.lens];
       if (!lens) return res.status(400).json({ error: 'Unknown section' });
-      const key = PFX + 'lens:' + norm(topic) + ':' + body.lens;
+      const key = PFX + 'lens:' + norm(topic) + ':' + body.lens + (['why', 'concern'].includes(body.lens) ? ':b2' : '');
       const saved = await kvGet(key);
       if (saved) return res.status(200).json(Object.assign({ saved: true }, saved));
       const out = await callJSON(FAST_MODEL, VOICE, topicLine(body) + '\n\n' + lens.ask, lens.tokens);
@@ -215,6 +215,50 @@ JSON: {"title":"short title","terms":[{"term":"the word","meaning":"plain-Englis
 Exactly 12 terms, most useful first.`;
       const out = await callJSON(FAST_MODEL, VOICE, topicLine(body) + '\n\n' + ask, 2400);
       if (!out.unknown) await kvSet(key, out, DAYS30);
+      return res.status(200).json(out);
+    }
+
+    if (mode === 'term') {
+      const term = clip(body.term, 60);
+      if (!term) return res.status(400).json({ error: 'No word picked.' });
+      if (BAD.test(term)) return res.status(200).json({ unknown: true, message: 'The panel can only explain words about homes, nature and the environment.' });
+      const key = PFX + 'term:' + norm(topic) + ':' + norm(term);
+      const saved = await kvGet(key);
+      if (saved) return res.status(200).json(Object.assign({ saved: true }, saved));
+      const ask = `${topic ? topicLine(body) + '\n' : ''}Explain the key word '${term}' for a curious adult, in plain English, connected to this topic.
+JSON: {"term":"the word","paragraphs":["exactly 2 paragraphs, 3 to 4 sentences each: first what it means and how it works, then where you meet it in everyday life and why it matters"],"example":"one short everyday example sentence"}`;
+      const out = await callJSON(FAST_MODEL, VOICE, ask, 900);
+      if (!out.unknown) await kvSet(key, out, DAYS30);
+      return res.status(200).json(out);
+    }
+
+    if (mode === 'quiz') {
+      if (!topic) return res.status(400).json({ error: 'Pick a topic first.' });
+      const seed = Math.floor(Math.random() * 100000);
+      const ask = `${topicLine(body)}
+
+Write a QUICK QUIZ for a parent and child (about age 8 and up) to do together: exactly 3 multiple-choice questions about this topic (variety code ${seed}: pick a fresh mix). Fun, clear and accurate, only well-established facts. Simple words a child can read, but interesting for the adult too.
+JSON: {"questions":[{"q":"the question","options":["exactly 3 answer choices"],"answer":0,"why":"one or two sentences explaining the right answer, with a key word in <b></b>"}]}
+"answer" is the index (0 to 2) of the correct option. Vary which position holds the right answer.`;
+      const out = await callJSON(FAST_MODEL, VOICE, ask, 1100);
+      return res.status(200).json(out);
+    }
+
+    if (mode === 'facts') {
+      if (!topic) return res.status(400).json({ error: 'Pick a topic first.' });
+      const key = PFX + 'facts:' + norm(topic);
+      if (!body.fresh) {
+        const saved = await kvGet(key);
+        if (saved) return res.status(200).json(Object.assign({ saved: true }, saved));
+      }
+      const seed = Math.floor(Math.random() * 100000);
+      const ask = `${topicLine(body)}
+
+Write DIDJA KNOW?: surprising, true, well-documented facts about this topic that make people say wow (variety code ${seed}${body.fresh ? ', choose different facts from the most common ones' : ''}). Fun for families, accurate for adults. Round numbers and never invent anything.
+JSON: {"facts":[{"icon":"one emoji that pictures it (the only emoji allowed)","fact":"the fact in 1 to 2 sentences","why":"1 to 2 sentences on why it's true or how we know"}]}
+Exactly 8 facts.`;
+      const out = await callJSON(FAST_MODEL, VOICE, ask, 1800);
+      if (!out.unknown && !body.fresh) await kvSet(key, out, DAYS30);
       return res.status(200).json(out);
     }
 
